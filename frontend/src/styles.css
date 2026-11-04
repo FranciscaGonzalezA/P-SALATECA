@@ -2654,3 +2654,27 @@ main {
     animation-iteration-count: 1 !important;
   }
 }
+.movie-admin-nav,
+.movie-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.movie-admin-nav button,
+.movie-pagination button,
+.admin-post-form select {
+  padding: 0.65rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+.movie-admin-nav button[aria-pressed='true'] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.movie-search {
+  margin-bottom: 2rem;
+}

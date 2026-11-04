@@ -1,3 +1,4 @@
+import { createAdminPanel } from './adminMovies.js';
 var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), (e = null)), t.exports);
 (function () {
   let e = document.createElement(`link`).relList;
@@ -25959,6 +25960,7 @@ var N = `C:/Users/Fran GA/OneDrive - UNIVERSIDAD ANDRES BELLO/Documentos/univers
     sourceUrl: ``,
     keywords: [],
   };
+const AdminPanel = createAdminPanel(l, ht);
 function ht({ user: e, onLogout: t }) {
   let [n, r] = (0, l.useState)([]),
     [i, a] = (0, l.useState)(mt),
@@ -27515,7 +27517,7 @@ function At() {
         e.page === `admin` &&
           d?.role === `admin` &&
           (0, w.jsxDEV)(
-            ht,
+            AdminPanel,
             {
               user: d,
               onLogout: async () => {

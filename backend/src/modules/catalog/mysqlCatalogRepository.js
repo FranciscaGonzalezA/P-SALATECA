@@ -111,6 +111,7 @@ function buildWhere(filters) {
   const conditions = [
     `s.status = 'scheduled'`,
     `m.content_type = 'movie'`,
+    `m.is_deleted = FALSE`,
     `s.screening_date >= CURRENT_DATE()`,
     `v.region_code = 'CL-RM'`,
   ];
@@ -306,7 +307,7 @@ export class MysqlCatalogRepository {
     const [rows] = await this.pool.execute(
       `
         ${catalogSelect}
-        WHERE m.id = ? AND m.content_type = 'movie'
+        WHERE m.id = ? AND m.content_type = 'movie' AND m.is_deleted = FALSE
         ORDER BY s.screening_date, s.screening_time, g.name
       `,
       [movieId],
@@ -327,6 +328,7 @@ export class MysqlCatalogRepository {
         WHERE
           m.id = ?
           AND m.content_type = 'movie'
+          AND m.is_deleted = FALSE
           AND s.status = 'scheduled'
           AND s.screening_date >= CURRENT_DATE()
         ORDER BY s.screening_date, s.screening_time

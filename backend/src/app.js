@@ -1,4 +1,6 @@
 import cors from 'cors';
+import { createAdminMoviesRouter } from './modules/movies/adminMovies.routes.js';
+import { MysqlAdminMoviesRepository } from './modules/movies/mysqlAdminMoviesRepository.js';
 import express from 'express';
 import helmet from 'helmet';
 import { operationalHeaders, rateLimiter } from './middleware/operational.js';
@@ -64,6 +66,7 @@ export function createApp() {
   app.use('/api/v1', createCatalogRouter());
   app.use('/api/v1', createPostsRouter(postsService));
   app.use('/api/v1', createAdminPostsRouter(authService, postsService));
+  app.use('/api/v1', createAdminMoviesRouter(authService, new MysqlAdminMoviesRepository()));
   app.use('/api/v1', createAdminVenuesRouter(authService, venuesService));
   app.use(
     '/api/v1',
