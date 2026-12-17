@@ -3608,7 +3608,7 @@ main {
 
 .catalog-page-weekly .filter-panel {
   display: none;
-  grid-template-columns: minmax(210px, 1.4fr) repeat(4, minmax(120px, 0.7fr)) auto;
+  grid-template-columns: minmax(210px, 1.4fr) repeat(3, minmax(120px, 0.7fr)) auto;
   max-width: 68rem;
   margin: 1.5rem auto 0;
   color: #fff;
@@ -3695,6 +3695,14 @@ main {
   text-transform: uppercase;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+}
+
+.catalog-program-day h2 span {
+  display: block;
+  margin-block-start: 0.3em;
+  font-size: 0.48em;
+  letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .catalog-program-list {

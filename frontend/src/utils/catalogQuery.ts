@@ -9,7 +9,6 @@ export function readQuery(): CatalogQuery {
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
     search: params.get('buscar') || undefined,
     date: params.get('fecha') || undefined,
-    time: params.get('horario') || undefined,
     venue: params.get('sala') || undefined,
     genre: params.get('genero') || undefined,
     sort:
@@ -24,10 +23,10 @@ export function saveQuery(query: CatalogQuery) {
 }
 function queryUrl(query: CatalogQuery) {
   const url = new URL(location.href);
+  url.searchParams.delete('horario');
   for (const [key, value] of Object.entries({
     buscar: query.search,
     fecha: query.date,
-    horario: query.time,
     sala: query.venue,
     genero: query.genre,
     orden: query.sort === 'proximas' ? undefined : query.sort,

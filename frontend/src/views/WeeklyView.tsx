@@ -24,9 +24,14 @@ function parseLocalDate(value: string): Date {
   return new Date(year!, month! - 1, day!);
 }
 
-function formatProgramDay(value: string): string {
+function ProgramDate({ value }: { value: string }) {
   const date = parseLocalDate(value);
-  return `${weekdayFormatter.format(date)} ${date.getDate()}`.toLocaleUpperCase('es-CL');
+  return (
+    <h2>
+      {weekdayFormatter.format(date).toLocaleUpperCase('es-CL')} {date.getDate()}{' '}
+      <span>DE {monthFormatter.format(date).toLocaleUpperCase('es-CL')}</span>
+    </h2>
+  );
 }
 
 function formatProgramPeriod(days: ProgramDay[]): string {
@@ -107,17 +112,15 @@ export function WeeklyView({ onMovie }: WeeklyViewProps) {
     venues,
     genres,
     total,
-    totalPages,
     loading,
     error,
     demo,
     updateQuery,
     resetQuery,
     activeFilterCount,
-    paginationItems,
     selectedDate,
     setSelectedDate,
-  } = useCatalog();
+  } = useCatalog('weekly');
   const scheduleDays = useMemo<ProgramDay[]>(() => {
     const entriesByDate = new Map<string, ProgramEntry[]>();
 
@@ -232,15 +235,6 @@ export function WeeklyView({ onMovie }: WeeklyViewProps) {
               />
             </div>
             <div>
-              <label htmlFor="catalog-time">Horario</label>
-              <input
-                id="catalog-time"
-                type="time"
-                value={query.time ?? ''}
-                onChange={(event) => updateQuery({ time: event.target.value || undefined })}
-              />
-            </div>
-            <div>
               <label htmlFor="catalog-venue">Sala</label>
               <select
                 id="catalog-venue"
@@ -318,7 +312,7 @@ export function WeeklyView({ onMovie }: WeeklyViewProps) {
               </button>
 
               <section className="catalog-program-day" aria-live="polite">
-                <h2>{formatProgramDay(activeDay.date)}</h2>
+                <ProgramDate value={activeDay.date} />
                 <div className="catalog-program-list">
                   {activeDay.entries.map(({ movie, screening }) => (
                     <button
@@ -347,49 +341,6 @@ export function WeeklyView({ onMovie }: WeeklyViewProps) {
                 ›
               </button>
             </div>
-          )}
-
-          {totalPages > 1 && (
-            <nav className="pagination" aria-label="Paginación de la cartelera">
-              <button
-                type="button"
-                className="pagination-direction is-previous"
-                disabled={query.page === 1}
-                onClick={() => updateQuery({ page: query.page - 1 })}
-              >
-                ← Anterior
-              </button>
-              <div className="pagination-pages">
-                {paginationItems.map((item) =>
-                  typeof item === 'number' ? (
-                    <button
-                      type="button"
-                      className={`pagination-page${item === query.page ? ' is-current' : ''}`}
-                      aria-label={
-                        item === query.page ? `Página ${item}, actual` : `Ir a la página ${item}`
-                      }
-                      aria-current={item === query.page ? 'page' : undefined}
-                      onClick={() => item !== query.page && updateQuery({ page: item })}
-                      key={item}
-                    >
-                      {item}
-                    </button>
-                  ) : (
-                    <span className="pagination-ellipsis" aria-hidden="true" key={item}>
-                      …
-                    </span>
-                  ),
-                )}
-              </div>
-              <button
-                type="button"
-                className="pagination-direction is-next"
-                disabled={query.page >= totalPages}
-                onClick={() => updateQuery({ page: query.page + 1 })}
-              >
-                Siguiente →
-              </button>
-            </nav>
           )}
         </div>
       </div>

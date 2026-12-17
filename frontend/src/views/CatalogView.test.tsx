@@ -92,6 +92,7 @@ describe('CatalogView', () => {
       'aria-expanded',
       'true',
     );
+    expect(screen.queryByLabelText('Horario')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Fecha')).toHaveAttribute('min', localDateValue());
   });
 

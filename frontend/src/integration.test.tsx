@@ -22,13 +22,14 @@ it('conserva espacios, filtros y orden al alternar la vista semanal y las tarjet
     '/cartelera?buscar=La+&pagina=3&orden=destacados&fecha=2026-12-20&horario=14:00&sala=k&genero=drama',
   );
   const query = readQuery();
+  expect(query).not.toHaveProperty('time');
   expect(query.search).toBe('La ');
   expect(new URL(buildCatalogUrl(query)).searchParams.get('orden')).toBe('destacados');
   expect(viewUrl(true, query)).toContain('vista=peliculas');
   expect(viewUrl(false, query)).not.toContain('vista=');
   saveQuery({ ...query, page: 1, sort: 'proximas' });
-  expect(location.search).not.toMatch(/pagina|orden/);
-  expect(readQuery()).toMatchObject({ venue: 'k', time: '14:00', genre: 'drama', page: 1 });
+  expect(location.search).not.toMatch(/pagina|orden|horario/);
+  expect(readQuery()).toMatchObject({ venue: 'k', genre: 'drama', page: 1 });
 });
 
 it('envía un enlace de recuperación', async () => {

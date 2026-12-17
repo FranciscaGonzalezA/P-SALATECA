@@ -6,9 +6,24 @@ import { fetchCatalog, fetchGenres, fetchVenues, type CatalogQuery } from '../ap
 import { buildPaginationItems } from '../utils/pagination';
 import { localDateValue } from '../utils/localDate';
 
-export function useCatalog() {
+async function loadCatalog(query: CatalogQuery, signal: AbortSignal, weekly: boolean) {
+  const first = await fetchCatalog(query, signal);
+  if (!weekly || first.totalPages <= 1) return first;
+
+  const items = [...first.items];
+  for (let page = 2; page <= first.totalPages; page++) {
+    signal.throwIfAborted();
+    const next = await fetchCatalog({ ...query, page }, signal);
+    if (next.demo !== first.demo) throw new Error('No fue posible completar la cartelera.');
+    items.push(...next.items);
+  }
+  return { ...first, items, totalPages: 1 };
+}
+
+export function useCatalog(mode: 'weekly' | 'grid' = 'grid') {
+  const weekly = mode === 'weekly';
   const today = localDateValue();
-  const [query, setQuery] = useState(readQuery);
+  const [query, setQuery] = useState(() => (weekly ? { ...readQuery(), page: 1 } : readQuery()));
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [movies, setMovies] = useState<MovieSummaryDto[]>([]);
@@ -35,7 +50,7 @@ export function useCatalog() {
     const controller = new AbortController();
 
     saveQuery(query);
-    fetchCatalog(query, controller.signal)
+    loadCatalog(query, controller.signal, weekly)
       .then((result) => {
         if (controller.signal.aborted) return;
         setMovies(result.items);
@@ -59,7 +74,7 @@ export function useCatalog() {
       });
 
     return () => controller.abort();
-  }, [query]);
+  }, [query, weekly]);
 
   const updateQuery = (changes: Partial<CatalogQuery>) => {
     setLoading(true);
@@ -76,9 +91,7 @@ export function useCatalog() {
     setFiltersOpen(false);
   };
 
-  const activeFilterCount = [query.search, query.date, query.time, query.venue, query.genre].filter(
-    Boolean,
-  ).length;
+  const activeFilterCount = [query.search, query.date, query.venue, query.genre].filter(Boolean).length;
   const paginationItems = buildPaginationItems(query.page, totalPages);
 
   return {

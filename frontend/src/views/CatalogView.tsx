@@ -41,7 +41,7 @@ export function MovieGrid({ onMovie }: CatalogViewProps) {
           <span>Semanal</span>
         </div>
         <p>
-          Filtra por fecha, sala, horario o género y confirma cada función metropolitana en su
+          Filtra por fecha, sala o género y confirma cada función metropolitana en su
           fuente oficial.
         </p>
       </header>
@@ -91,15 +91,6 @@ export function MovieGrid({ onMovie }: CatalogViewProps) {
             min={today}
             value={query.date ?? ''}
             onChange={(event) => updateQuery({ date: event.target.value || undefined })}
-          />
-        </div>
-        <div>
-          <label htmlFor="catalog-time">Horario</label>
-          <input
-            id="catalog-time"
-            type="time"
-            value={query.time ?? ''}
-            onChange={(event) => updateQuery({ time: event.target.value || undefined })}
           />
         </div>
         <div>
