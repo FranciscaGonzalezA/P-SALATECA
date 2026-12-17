@@ -1,0 +1,241 @@
+import { viewUrl } from '../utils/catalogQuery';
+import { useCatalog } from '../hooks/useCatalog';
+import { useState } from 'react';
+import type { CatalogQuery } from '../api/catalogApi';
+import { WeeklyView } from './WeeklyView';
+import { MovieCard } from '../components/MovieCard';
+interface CatalogViewProps {
+  onMovie: (movieId: number) => void;
+}
+
+export function CatalogView(props: CatalogViewProps) {
+  const [grid] = useState(() => new URLSearchParams(location.search).get('vista') === 'peliculas');
+  return grid ? <MovieGrid {...props} /> : <WeeklyView {...props} />;
+}
+export function MovieGrid({ onMovie }: CatalogViewProps) {
+  const {
+    today,
+    query,
+    filtersOpen,
+    setFiltersOpen,
+    movies,
+    venues,
+    genres,
+    total,
+    totalPages,
+    loading,
+    error,
+    demo,
+    updateQuery,
+    resetQuery,
+    activeFilterCount,
+    paginationItems,
+  } = useCatalog();
+  return (
+    <section className="catalog-page page-section">
+      <header className="catalog-heading">
+        <a href={viewUrl(false, query)}>Programa por día</a>
+        <p className="eyebrow">Región Metropolitana · Programación independiente</p>
+        <div className="catalog-title-lockup">
+          <h1>Cartelera</h1>
+          <span>Semanal</span>
+        </div>
+        <p>
+          Filtra por fecha, sala, horario o género y confirma cada función metropolitana en su
+          fuente oficial.
+        </p>
+      </header>
+
+      {demo && (
+        <div className="demo-notice" role="status">
+          Vista con datos de demostración. Al conectar MySQL se utilizará la cartelera de la API.
+        </div>
+      )}
+
+      <button
+        type="button"
+        className="filter-toggle"
+        aria-controls="catalog-filters"
+        aria-expanded={filtersOpen}
+        aria-label={filtersOpen ? 'Ocultar filtros' : 'Mostrar filtros'}
+        onClick={() => setFiltersOpen((current) => !current)}
+      >
+        <span>Filtros</span>
+        {activeFilterCount > 0 && (
+          <span className="filter-count" aria-label={`${activeFilterCount} filtros activos`}>
+            {activeFilterCount}
+          </span>
+        )}
+      </button>
+
+      <form
+        id="catalog-filters"
+        className={`filter-panel${filtersOpen ? ' is-open' : ''}`}
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <div className="search-field">
+          <label htmlFor="catalog-search">Buscar película o dirección</label>
+          <input
+            id="catalog-search"
+            type="search"
+            value={query.search ?? ''}
+            placeholder="Ej. cine chileno"
+            onChange={(event) => updateQuery({ search: event.target.value || undefined })}
+          />
+        </div>
+        <div>
+          <label htmlFor="catalog-date">Fecha</label>
+          <input
+            id="catalog-date"
+            type="date"
+            min={today}
+            value={query.date ?? ''}
+            onChange={(event) => updateQuery({ date: event.target.value || undefined })}
+          />
+        </div>
+        <div>
+          <label htmlFor="catalog-time">Horario</label>
+          <input
+            id="catalog-time"
+            type="time"
+            value={query.time ?? ''}
+            onChange={(event) => updateQuery({ time: event.target.value || undefined })}
+          />
+        </div>
+        <div>
+          <label htmlFor="catalog-venue">Sala</label>
+          <select
+            id="catalog-venue"
+            value={query.venue ?? ''}
+            onChange={(event) => updateQuery({ venue: event.target.value || undefined })}
+          >
+            <option value="">Todas las salas</option>
+            {venues.map((venue) => (
+              <option value={venue.slug} key={venue.id}>
+                {venue.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="catalog-genre">Género</label>
+          <select
+            id="catalog-genre"
+            value={query.genre ?? ''}
+            onChange={(event) => updateQuery({ genre: event.target.value || undefined })}
+          >
+            <option value="">Todos los géneros</option>
+            {genres.map((genre) => (
+              <option value={genre.slug} key={genre.id}>
+                {genre.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="catalog-sort">Ordenar por</label>
+          <select
+            id="catalog-sort"
+            value={query.sort ?? 'proximas'}
+            onChange={(e) => updateQuery({ sort: e.target.value as CatalogQuery['sort'] })}
+          >
+            <option value="proximas">Próximas funciones</option>
+            <option value="destacados">Destacados</option>
+            <option value="alfabetico_asc">Título A–Z</option>
+            <option value="alfabetico_desc">Título Z–A</option>
+          </select>
+        </div>
+        <button type="button" className="clear-button" onClick={resetQuery}>
+          Limpiar filtros
+        </button>
+      </form>
+
+      <div className="results-bar" aria-live="polite">
+        <p>{loading ? 'Actualizando cartelera…' : `${total} películas encontradas`}</p>
+        <span>Información actualizada desde cada fuente</span>
+      </div>
+
+      {loading ? (
+        <div className="loading-grid" aria-label="Cargando cartelera">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div className="loading-card" aria-hidden="true" key={index}>
+              <div className="loading-poster" />
+              <div className="loading-card-content">
+                <div className="loading-tags">
+                  <span />
+                  <span />
+                </div>
+                <span className="loading-title" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : error ? (
+        <div className="state-card error-state" role="alert">
+          <h2>No pudimos cargar la cartelera</h2>
+          <p>{error}</p>
+          <button type="button" onClick={() => updateQuery({ page: query.page })}>
+            Reintentar
+          </button>
+        </div>
+      ) : movies.length === 0 ? (
+        <div className="state-card">
+          <h2>No hay funciones para estos filtros</h2>
+          <p>Prueba otra fecha o amplía la selección de salas y géneros.</p>
+          <button type="button" onClick={resetQuery}>
+            Ver toda la cartelera
+          </button>
+        </div>
+      ) : (
+        <div className="movie-grid">
+          {movies.map((movie) => (
+            <MovieCard movie={movie} onOpen={onMovie} key={movie.id} />
+          ))}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <nav className="pagination" aria-label="Paginación de la cartelera">
+          <button
+            type="button"
+            className="pagination-direction is-previous"
+            disabled={query.page === 1}
+            onClick={() => updateQuery({ page: query.page - 1 })}
+          >
+            ← Anterior
+          </button>
+          <div className="pagination-pages">
+            {paginationItems.map((item) =>
+              typeof item === 'number' ? (
+                <button
+                  type="button"
+                  className={`pagination-page${item === query.page ? ' is-current' : ''}`}
+                  aria-label={
+                    item === query.page ? `Página ${item}, actual` : `Ir a la página ${item}`
+                  }
+                  aria-current={item === query.page ? 'page' : undefined}
+                  onClick={() => item !== query.page && updateQuery({ page: item })}
+                  key={item}
+                >
+                  {item}
+                </button>
+              ) : (
+                <span className="pagination-ellipsis" aria-hidden="true" key={item}>
+                  …
+                </span>
+              ),
+            )}
+          </div>
+          <button
+            type="button"
+            className="pagination-direction is-next"
+            disabled={query.page >= totalPages}
+            onClick={() => updateQuery({ page: query.page + 1 })}
+          >
+            Siguiente →
+          </button>
+        </nav>
+      )}
+    </section>
+  );
+}

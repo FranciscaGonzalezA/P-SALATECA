@@ -7,10 +7,38 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     envDir: '..',
+    define:
+      mode === 'test' ? { 'import.meta.env.VITE_DEMO_MODE': JSON.stringify('true') } : undefined,
     server: {
+      proxy: { '/api': `http://127.0.0.1:${env.BACKEND_PORT || 3000}` },
       port: Number(env.FRONTEND_PORT || 5173),
-      proxy: {
-        '/api': `http://127.0.0.1:${env.BACKEND_PORT || 3000}`,
+    },
+    test: {
+      environment: 'jsdom',
+      maxWorkers: 3,
+      setupFiles: ['./src/test/setup.ts'],
+      testTimeout: 15_000,
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'json-summary', 'html'],
+        reportsDirectory: 'coverage',
+        include: [
+          'src/App.tsx',
+          'src/adminMovies.js',
+          'src/utils/**/*.ts',
+          'src/hooks/**/*.ts',
+          'src/api/**/*.ts',
+          'src/components/**/*.tsx',
+          'src/data/**/*.ts',
+          'src/views/**/*.tsx',
+        ],
+        exclude: ['src/**/*.test.{ts,tsx}'],
+        thresholds: {
+          lines: 80,
+          functions: 80,
+          branches: 70,
+          statements: 80,
+        },
       },
     },
   };

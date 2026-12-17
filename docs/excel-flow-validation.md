@@ -56,8 +56,7 @@ No corresponde afirmar que falta implementar toda la API.
 ## Pendientes antes de considerar validado el MVP completo
 
 1. **Recuperar y sincronizar fuentes.** `frontend/src/App.tsx` es una página inicial,
-   `backend/src/app.ts` solo monta metadatos/salud y `database/migrations` solo contiene
-   001. El release tiene módulos adicionales y migraciones 001–012; la base local
+   `backend/src/app.ts` solo monta metadatos/salud y `database/migrations` solo contiene 001. El release tiene módulos adicionales y migraciones 001–012; la base local
    registra además 013 y 014. Compilar los fuentes actuales no reproduce la aplicación
    completa y puede reemplazar los artefactos de dist por la base inicial.
 2. **Aplicar mejoras a la versión correcta.** Los cambios de seguridad y operación

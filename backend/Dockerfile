@@ -3,7 +3,8 @@ WORKDIR /app
 RUN npm install --global pnpm@11.7.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY backend/package.json backend/package.json
-RUN pnpm install --frozen-lockfile --filter backend
+COPY packages/contracts packages/contracts
+RUN pnpm install --frozen-lockfile --filter backend... && pnpm --filter @salateca/contracts build
 COPY backend backend
 RUN pnpm --filter backend build
 RUN pnpm --filter backend --prod deploy --legacy /runtime

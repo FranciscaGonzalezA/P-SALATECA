@@ -3,4 +3,5 @@ dist
 coverage
 pnpm-lock.yaml
 tmp
-
+release/
+tests/rendimiento/resultados_*/

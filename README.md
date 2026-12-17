@@ -1,39 +1,16 @@
-# Cine Arte Platform
+# SALATECA
 
-La versión completa de SALATECA se recuperó desde los paquetes de `release/cpanel`.
-Consulta [el informe de recuperación](docs/cpanel-recovery.md) para conocer la procedencia,
-las limitaciones de los fuentes recuperados y la verificación. El frontend conserva el
-runtime React empaquetado; el backend utiliza JavaScript recuperado y declaraciones de tipos.
-Las migraciones están sincronizadas como archivos, sin aplicarlas.
-
-MVP web para centralizar, normalizar y consultar la cartelera de cine arte local. La solución
-separa la captura de fuentes, el staging de datos crudos, la normalización, la persistencia y la
-publicación mediante API, tal como propone el informe del proyecto.
-
-## Stack
-
-- Frontend: runtime React recuperado como JavaScript + Vite.
-- Backend/API: Node.js + Express, JavaScript recuperado y declaraciones TypeScript.
-- Importación: XLSX administrativo; scraper excluido del workspace activo.
-- Persistencia: MySQL 8.4 LTS.
-- Monorepo: pnpm workspaces.
+La cartelera de cine independiente de la Región Metropolitana usa la interfaz de P-SALATECA2 y la API de SALATECA. En `/cartelera` se puede cambiar de día y descargar las funciones visibles del día en formato iCalendar. **Filtrar cartelera → Ver tarjetas** abre la vista por película con ordenamiento. El enlace **Programa por día** vuelve a la vista semanal. Ambas vistas comparten filtros y paginación.
 
 ## Estructura
 
-```text
-.
-├── frontend/              # Interfaz React
-├── backend/               # API y reglas de negocio
-├── scraper/               # Referencia histórica; excluida del workspace
-├── database/
-│   ├── migrations/        # Esquema versionado
-│   └── seeds/             # Datos de desarrollo
-├── docs/                  # Arquitectura, convenciones y decisiones
-├── tests/                 # Estrategia y pruebas transversales
-├── .env.example
-├── compose.yaml
-└── README.md
-```
+- `frontend/src` contiene vistas y componentes React, el cliente HTTP y la lógica compartida en `hooks/useCatalog.ts`. El módulo de películas se carga al entrar al panel.
+- `backend/src` combina módulos TypeScript y JavaScript con Express. Mantiene las rutas administrativas de películas, publicaciones, salas, carga Excel y recuperación de contraseña.
+- `packages/contracts` define los tipos compartidos. La compilación recursiva construye este paquete antes que las aplicaciones.
+- `database/migrations` mantiene las 16 migraciones del proyecto actual. Revisa [la migración 016](docs/admin-movies.md) antes de actualizar una instalación existente.
+- `scraper` incluye normalización y pruebas. La carga habitual sigue siendo XLSX. No hay conectores productivos habilitados.
+
+El [informe de recuperación](docs/cpanel-recovery.md) describe la versión anterior. Evita regenerar los archivos fuente a partir de los paquetes de cPanel históricos.
 
 ## Puesta en marcha
 
@@ -41,13 +18,16 @@ Requisitos: Node.js 22 o superior, pnpm 11, MySQL 8.4 o Docker.
 
 ```powershell
 Copy-Item .env.example .env
-pnpm install
+pnpm install --frozen-lockfile
+pnpm --filter @salateca/contracts build
 docker compose up -d mysql
 pnpm dev
 ```
 
 Si MySQL está instalado directamente en Windows, crea la base y el usuario indicados en tu
 `.env`, ejecuta las migraciones en orden y luego inicia los servicios. Nunca confirmes `.env`.
+
+El cliente usa `VITE_API_BASE_URL` con valor predeterminado `/api/v1`. En desarrollo, Vite redirige las peticiones a `BACKEND_PORT`. Si la API está en otro dominio, configura la URL completa antes de compilar.
 
 Servicios locales:
 
@@ -58,11 +38,13 @@ Servicios locales:
 ## Comandos
 
 ```powershell
-pnpm dev            # inicia frontend y backend; scraper excluido del workspace
+pnpm dev            # inicia frontend y backend
 pnpm build          # compila todos los paquetes
 pnpm lint           # ejecuta análisis estático
 pnpm test           # ejecuta pruebas
 pnpm format:check   # comprueba formato
+pnpm test:coverage  # ejecuta pruebas con umbrales de cobertura
+pnpm quality        # comprueba formato, lint, cobertura y compilación
 ```
 
 Consulta [docs/setup.md](docs/setup.md), [docs/architecture.md](docs/architecture.md) y
