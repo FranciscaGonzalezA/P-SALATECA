@@ -45,7 +45,6 @@ export function createApp() {
     : undefined;
   app.disable('x-powered-by');
   app.use(operationalHeaders);
-  app.use(rateLimiter(env.RATE_LIMIT_MAX ?? 300));
   if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.use(helmet());
   app.use(
@@ -55,6 +54,8 @@ export function createApp() {
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     }),
   );
+  // Keep rate-limit responses readable by the configured frontend origin.
+  app.use(rateLimiter(env.RATE_LIMIT_MAX ?? 300));
   app.use(express.json({ limit: '1mb' }));
   app.get('/api/v1', (_request, response) => {
     response.json({ name: 'Cine Arte API', version: 'v1' });

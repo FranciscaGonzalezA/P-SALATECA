@@ -57,9 +57,13 @@ describe('API operational controls', () => {
   });
   it('limits bursts while keeping probes available', async () => {
     for (let index = 0; index < 6; index++) await fetch(`${base}/api/v1`);
-    const response = await fetch(`${base}/api/v1`);
+    const response = await fetch(`${base}/api/v1`, {
+      headers: { Origin: 'https://example.com' },
+    });
     expect(response.status).toBe(429);
     expect(response.headers.get('retry-after')).toBeTruthy();
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com');
+    expect(response.headers.get('access-control-allow-credentials')).toBe('true');
     expect((await fetch(`${base}/api/v1/health/live`)).status).toBe(200);
   });
 });

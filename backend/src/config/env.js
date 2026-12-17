@@ -25,6 +25,10 @@ const envSchema = z
     SESSION_DURATION_HOURS: z.coerce.number().int().min(1).max(168).default(8),
     PASSWORD_RESET_TOKEN_MINUTES: z.coerce.number().int().min(10).max(120).default(30),
     PASSWORD_RESET_FROM_EMAIL: optionalEnvironmentValue,
+    SMTP_HOST: optionalEnvironmentValue,
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+    SMTP_USER: optionalEnvironmentValue,
+    SMTP_PASSWORD: z.string().min(1).optional(),
     RESEND_API_KEY: z.preprocess(
       (value) =>
         typeof value === 'string' && (value.trim() === '' || value.startsWith('replace_with_'))

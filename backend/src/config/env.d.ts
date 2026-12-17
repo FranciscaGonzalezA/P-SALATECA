@@ -18,6 +18,10 @@ export declare const env: {
   ADMIN_EMAIL?: string | undefined;
   ADMIN_PASSWORD?: string | undefined;
   PASSWORD_RESET_FROM_EMAIL?: string | undefined;
+  SMTP_HOST?: string | undefined;
+  SMTP_PORT: number;
+  SMTP_USER?: string | undefined;
+  SMTP_PASSWORD?: string | undefined;
   RESEND_API_KEY?: string | undefined;
   TMDB_API_KEY?: string | undefined;
   TMDB_READ_ACCESS_TOKEN?: string | undefined;
