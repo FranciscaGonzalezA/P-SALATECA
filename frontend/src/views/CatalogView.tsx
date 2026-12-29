@@ -1,47 +1,118 @@
-import { viewUrl } from '../utils/catalogQuery';
-import { useCatalog } from '../hooks/useCatalog';
-import { useState } from 'react';
-import type { CatalogQuery } from '../api/catalogApi';
-import { WeeklyView } from './WeeklyView';
+import type { GenreDto, MovieSummaryDto, VenueDto } from '@salateca/contracts';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { fetchCatalog, fetchGenres, fetchVenues, type CatalogQuery } from '../api/catalogApi';
 import { MovieCard } from '../components/MovieCard';
+import {
+  getCatalogQuerySnapshot,
+  resetCatalogQuery,
+  subscribeToCatalogQuery,
+  updateCatalogQuery,
+} from '../state/catalogQueryStore';
+import { buildPaginationItems } from '../utils/pagination';
+import { localDateValue } from '../utils/localDate';
+
 interface CatalogViewProps {
   onMovie: (movieId: number) => void;
 }
 
-export function CatalogView(props: CatalogViewProps) {
-  const [grid] = useState(() => new URLSearchParams(location.search).get('vista') === 'peliculas');
-  return grid ? <MovieGrid {...props} /> : <WeeklyView {...props} />;
+const catalogUnavailableMessage =
+  'La cartelera no está disponible en este momento. Inténtalo nuevamente en unos minutos.';
+
+function getCatalogErrorMessage(error: unknown): string {
+  if (
+    error instanceof TypeError ||
+    (error instanceof Error && error.message === 'Failed to fetch')
+  ) {
+    return catalogUnavailableMessage;
+  }
+
+  return error instanceof Error ? error.message : catalogUnavailableMessage;
 }
-export function MovieGrid({ onMovie }: CatalogViewProps) {
-  const {
-    today,
-    query,
-    filtersOpen,
-    setFiltersOpen,
-    movies,
-    venues,
-    genres,
-    total,
-    totalPages,
-    loading,
-    error,
-    demo,
-    updateQuery,
-    resetQuery,
-    activeFilterCount,
-    paginationItems,
-  } = useCatalog();
+
+export function CatalogView({ onMovie }: CatalogViewProps) {
+  const today = localDateValue();
+  const query = useSyncExternalStore(
+    subscribeToCatalogQuery,
+    getCatalogQuerySnapshot,
+    getCatalogQuerySnapshot,
+  );
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [movies, setMovies] = useState<MovieSummaryDto[]>([]);
+  const [venues, setVenues] = useState<VenueDto[]>([]);
+  const [genres, setGenres] = useState<GenreDto[]>([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [demo, setDemo] = useState(false);
+  const [requestVersion, setRequestVersion] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.all([fetchVenues(controller.signal), fetchGenres(controller.signal)])
+      .then(([venueItems, genreItems]) => {
+        setVenues(venueItems);
+        setGenres(genreItems);
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchCatalog(query, controller.signal)
+      .then((result) => {
+        setMovies(result.items);
+        setTotal(result.total);
+        setTotalPages(result.totalPages);
+        setDemo(result.demo);
+      })
+      .catch((requestError: unknown) => {
+        if (!(requestError instanceof DOMException && requestError.name === 'AbortError')) {
+          setError(getCatalogErrorMessage(requestError));
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [query, requestVersion]);
+
+  const updateQuery = (changes: Partial<CatalogQuery>) => {
+    setLoading(true);
+    setError(null);
+    updateCatalogQuery(changes);
+  };
+
+  const resetQuery = () => {
+    setLoading(true);
+    setError(null);
+    resetCatalogQuery();
+    setFiltersOpen(false);
+  };
+
+  const retryCatalog = () => {
+    setLoading(true);
+    setError(null);
+    setRequestVersion((version) => version + 1);
+  };
+
+  const activeFilterCount = [query.search, query.date, query.time, query.venue, query.genre].filter(
+    Boolean,
+  ).length;
+  const paginationItems = buildPaginationItems(query.page, totalPages);
+
   return (
     <section className="catalog-page page-section">
       <header className="catalog-heading">
-        <a href={viewUrl(false, query)}>Programa por día</a>
         <p className="eyebrow">Región Metropolitana · Programación independiente</p>
-        <div className="catalog-title-lockup">
-          <h1>Cartelera</h1>
-          <span>Semanal</span>
-        </div>
+        <h1>Cartelera semanal</h1>
         <p>
-          Filtra por fecha, sala o género y confirma cada función metropolitana en su
+          Filtra por fecha, sala, horario o género y confirma cada función metropolitana en su
           fuente oficial.
         </p>
       </header>
@@ -94,6 +165,15 @@ export function MovieGrid({ onMovie }: CatalogViewProps) {
           />
         </div>
         <div>
+          <label htmlFor="catalog-time">Horario</label>
+          <input
+            id="catalog-time"
+            type="time"
+            value={query.time ?? ''}
+            onChange={(event) => updateQuery({ time: event.target.value || undefined })}
+          />
+        </div>
+        <div>
           <label htmlFor="catalog-venue">Sala</label>
           <select
             id="catalog-venue"
@@ -127,13 +207,21 @@ export function MovieGrid({ onMovie }: CatalogViewProps) {
           <label htmlFor="catalog-sort">Ordenar por</label>
           <select
             id="catalog-sort"
-            value={query.sort ?? 'proximas'}
-            onChange={(e) => updateQuery({ sort: e.target.value as CatalogQuery['sort'] })}
+            value={query.sort ?? 'upcoming'}
+            onChange={(event) => {
+              const sort = event.target.value;
+              updateQuery({
+                sort:
+                  sort === 'featured' || sort === 'alphabetical-asc' || sort === 'alphabetical-desc'
+                    ? sort
+                    : undefined,
+              });
+            }}
           >
-            <option value="proximas">Próximas funciones</option>
-            <option value="destacados">Destacados</option>
-            <option value="alfabetico_asc">Título A–Z</option>
-            <option value="alfabetico_desc">Título Z–A</option>
+            <option value="upcoming">Próximas funciones</option>
+            <option value="featured">Destacadas</option>
+            <option value="alphabetical-asc">Alfabético A–Z</option>
+            <option value="alphabetical-desc">Alfabético Z–A</option>
           </select>
         </div>
         <button type="button" className="clear-button" onClick={resetQuery}>
@@ -165,7 +253,7 @@ export function MovieGrid({ onMovie }: CatalogViewProps) {
         <div className="state-card error-state" role="alert">
           <h2>No pudimos cargar la cartelera</h2>
           <p>{error}</p>
-          <button type="button" onClick={() => updateQuery({ page: query.page })}>
+          <button type="button" onClick={retryCatalog}>
             Reintentar
           </button>
         </div>

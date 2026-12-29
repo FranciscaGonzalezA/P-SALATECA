@@ -1,3 +1,4 @@
+import { apiBaseUrl } from './base';
 import type {
   ApiErrorResponse,
   ApiResponse,
@@ -15,8 +16,8 @@ export interface CatalogQuery {
   time?: string | undefined;
   venue?: string | undefined;
   genre?: string | undefined;
-  sort?: 'proximas' | 'destacados' | 'alfabetico_asc' | 'alfabetico_desc' | undefined;
   search?: string | undefined;
+  sort?: 'upcoming' | 'featured' | 'alphabetical-asc' | 'alphabetical-desc' | undefined;
   page: number;
   pageSize: number;
 }
@@ -29,7 +30,6 @@ export interface CatalogResult {
   demo: boolean;
 }
 
-import { apiBaseUrl } from './base';
 const allowDemoFallback =
   import.meta.env.VITE_DEMO_MODE === 'true' ||
   (import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE !== 'false');
@@ -46,13 +46,21 @@ export class CatalogApiError extends Error {
 
 export function buildCatalogUrl(query: CatalogQuery, baseUrl = apiBaseUrl): string {
   const url = new URL(`${baseUrl}/cartelera`, window.location.origin);
+  const publicSort =
+    query.sort === 'featured'
+      ? 'destacados'
+      : query.sort === 'alphabetical-asc'
+        ? 'alfabetico_asc'
+        : query.sort === 'alphabetical-desc'
+          ? 'alfabetico_desc'
+          : undefined;
   const parameters: Array<[string, string | number | undefined]> = [
     ['fecha', query.date],
     ['horario', query.time],
     ['sala', query.venue],
     ['genero', query.genre],
-    ['buscar', query.search?.trim()],
-    ['orden', query.sort],
+    ['buscar', query.search],
+    ['orden', publicSort],
     ['pagina', query.page],
     ['limite', query.pageSize],
   ];

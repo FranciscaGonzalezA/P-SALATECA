@@ -134,6 +134,7 @@ describe('MysqlIngestionRepository', () => {
 
   it('crea una función nueva y detecta una repetición idéntica', async () => {
     connection.execute.mockImplementation((sql: string) => {
+      if (sql.includes('FROM movies')) return Promise.resolve([[]]);
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
       if (sql.includes('SELECT id, source_id')) return Promise.resolve([[]]);
@@ -148,6 +149,7 @@ describe('MysqlIngestionRepository', () => {
     ).toBe(true);
 
     connection.execute.mockImplementation((sql: string) => {
+      if (sql.includes('FROM movies')) return Promise.resolve([[]]);
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
       if (sql.includes('SELECT id, source_id')) {
@@ -173,6 +175,7 @@ describe('MysqlIngestionRepository', () => {
 
   it('actualiza una función cuando cambia su procedencia o metadatos', async () => {
     connection.execute.mockImplementation((sql: string) => {
+      if (sql.includes('FROM movies')) return Promise.resolve([[]]);
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
       if (sql.includes('SELECT id, source_id')) {

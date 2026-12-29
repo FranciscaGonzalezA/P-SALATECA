@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { AuthenticatedUserDto } from '@salateca/contracts';
 import { fetchCurrentUser, logout } from './api/authApi';
 import { fetchCatalog } from './api/catalogApi';
@@ -9,15 +9,17 @@ import { HomeView } from './views/HomeView';
 import { MovieDetailView } from './views/MovieDetailView';
 import { PostDetailView } from './views/PostDetailView';
 import { PostsView } from './views/PostsView';
-import { RecoveryView } from './views/RecoveryView';
+import { AdminPanel } from './adminMovies';
 import { AdminPreviewView } from './views/AdminPreviewView';
 import { LoginView } from './views/LoginView';
+import { ForgotPasswordView } from './views/ForgotPasswordView';
+import { ResetPasswordView } from './views/ResetPasswordView';
 
-const AdminPanel = lazy(() => import('./adminMovies.js').then((m) => ({ default: m.AdminPanel })));
 interface RouteState {
-  page: AppRoute | 'movie' | 'post' | 'admin-demo' | 'recovery';
+  page: AppRoute | 'movie' | 'post' | 'admin-demo' | 'forgot-password' | 'reset-password';
   movieId?: number | undefined;
   postId?: number | undefined;
+  resetToken?: string | undefined;
 }
 
 type MovieOrigin = Extract<AppRoute, 'home' | 'catalog'>;
@@ -33,14 +35,16 @@ function routePath(nextRoute: RouteState): string {
           ? '/admin'
           : nextRoute.page === 'admin-demo'
             ? '/admin-demo'
-            : nextRoute.page === 'post'
-              ? `/posts/${nextRoute.postId}`
-              : `/peliculas/${nextRoute.movieId}`;
+            : nextRoute.page === 'forgot-password'
+              ? '/admin/recuperar'
+              : nextRoute.page === 'reset-password'
+                ? `/admin/restablecer${nextRoute.resetToken ? `?token=${encodeURIComponent(nextRoute.resetToken)}` : ''}`
+                : nextRoute.page === 'post'
+                  ? `/posts/${nextRoute.postId}`
+                  : `/peliculas/${nextRoute.movieId}`;
 }
 
 function routeFromLocation(): RouteState {
-  if (['/admin/recuperar', '/admin/restablecer'].includes(window.location.pathname))
-    return { page: 'recovery' };
   const postMatch = /^\/posts\/(\d+)$/.exec(window.location.pathname);
   if (postMatch?.[1]) {
     return { page: 'post', postId: Number(postMatch[1]) };
@@ -58,6 +62,15 @@ function routeFromLocation(): RouteState {
   if (window.location.pathname === '/admin-demo') {
     return { page: 'admin-demo' };
   }
+  if (window.location.pathname === '/admin/recuperar') {
+    return { page: 'forgot-password' };
+  }
+  if (window.location.pathname === '/admin/restablecer') {
+    return {
+      page: 'reset-password',
+      resetToken: new URLSearchParams(window.location.search).get('token') ?? undefined,
+    };
+  }
   return window.location.pathname === '/posts' ? { page: 'posts' } : { page: 'home' };
 }
 
@@ -67,8 +80,9 @@ function App() {
     const storedOrigin = window.history.state?.movieOrigin;
     return storedOrigin === 'home' ? 'home' : 'catalog';
   });
-  const [featuredError, setFeaturedError] = useState(false);
   const [featured, setFeatured] = useState<Awaited<ReturnType<typeof fetchCatalog>>['items']>([]);
+  const [featuredError, setFeaturedError] = useState(false);
+  const [featuredRequestVersion, setFeaturedRequestVersion] = useState(0);
   const [currentUser, setCurrentUser] = useState<AuthenticatedUserDto | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -94,13 +108,19 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchCatalog({ page: 1, pageSize: 3, sort: 'destacados' }, controller.signal)
-      .then((result) => setFeatured(result.items))
-      .catch(() => {
-        if (!controller.signal.aborted) setFeaturedError(true);
+    fetchCatalog({ page: 1, pageSize: 3, sort: 'featured' }, controller.signal)
+      .then((result) => {
+        setFeatured(result.items);
+        setFeaturedError(false);
+      })
+      .catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          setFeatured([]);
+          setFeaturedError(true);
+        }
       });
     return () => controller.abort();
-  }, []);
+  }, [featuredRequestVersion]);
 
   const navigate = (nextRoute: RouteState) => {
     window.history.pushState({}, '', routePath(nextRoute));
@@ -138,7 +158,9 @@ function App() {
         : 'catalog'
       : route.page === 'post'
         ? 'posts'
-        : route.page === 'admin-demo' || route.page === 'recovery'
+        : route.page === 'admin-demo' ||
+            route.page === 'forgot-password' ||
+            route.page === 'reset-password'
           ? 'admin'
           : route.page;
 
@@ -156,9 +178,13 @@ function App() {
       {(route.page === 'home' || (isMovieModal && movieOrigin === 'home')) && (
         <HomeView
           featured={featured}
-          error={featuredError}
+          featuredError={featuredError}
           onCatalog={() => navigate({ page: 'catalog' })}
           onMovie={(movieId) => openMovie(movieId, 'home')}
+          onRetryFeatured={() => {
+            setFeaturedError(false);
+            setFeaturedRequestVersion((version) => version + 1);
+          }}
         />
       )}
       {(route.page === 'catalog' || (isMovieModal && movieOrigin === 'catalog')) && (
@@ -178,7 +204,6 @@ function App() {
       {route.page === 'post' && route.postId && (
         <PostDetailView postId={route.postId} onBack={() => navigate({ page: 'posts' })} />
       )}
-      {route.page === 'recovery' && <RecoveryView />}
       {route.page === 'admin' && authLoading && (
         <section className="page-section admin-loading" aria-label="Comprobando sesión">
           Comprobando sesión…
@@ -187,15 +212,20 @@ function App() {
       {route.page === 'admin' && !authLoading && currentUser?.role !== 'admin' && (
         <LoginView
           onAuthenticated={setCurrentUser}
+          onForgotPassword={() => navigate({ page: 'forgot-password' })}
           onPreview={() => navigate({ page: 'admin-demo' })}
         />
       )}
       {route.page === 'admin' && currentUser?.role === 'admin' && (
-        <Suspense fallback={<p role="status">Cargando panel…</p>}>
-          <AdminPanel user={currentUser} onLogout={endSession} />
-        </Suspense>
+        <AdminPanel user={currentUser} onLogout={endSession} />
       )}
       {route.page === 'admin-demo' && <AdminPreviewView />}
+      {route.page === 'forgot-password' && (
+        <ForgotPasswordView onBack={() => navigate({ page: 'admin' })} />
+      )}
+      {route.page === 'reset-password' && (
+        <ResetPasswordView token={route.resetToken} onBack={() => navigate({ page: 'admin' })} />
+      )}
     </SiteChrome>
   );
 }

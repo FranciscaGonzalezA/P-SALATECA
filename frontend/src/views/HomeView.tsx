@@ -3,32 +3,30 @@ import { MovieCard } from '../components/MovieCard';
 
 interface HomeViewProps {
   featured: MovieSummaryDto[];
-  error?: boolean;
+  featuredError: boolean;
   onCatalog: () => void;
   onMovie: (movieId: number) => void;
+  onRetryFeatured: () => void;
 }
 
-export function HomeView({ featured, error, onCatalog, onMovie }: HomeViewProps) {
-  const heroMovie = featured[0];
-
+export function HomeView({
+  featured,
+  featuredError,
+  onCatalog,
+  onMovie,
+  onRetryFeatured,
+}: HomeViewProps) {
   return (
     <>
       <section className="hero-section">
-        {heroMovie?.posterUrl && (
-          <img className="hero-media" src={heroMovie.posterUrl} alt="" aria-hidden="true" />
-        )}
-        <div className="hero-tint" aria-hidden="true" />
         <div className="hero-orbit" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="eyebrow">Salateca de cine · Región Metropolitana</p>
+          <p className="eyebrow">Pensar el cine como una geografía</p>
           <h1>
-            <span>Pensar el cine</span>
-            <strong>como una geografía</strong>
+            Salateca
+            <span>de cine</span>
           </h1>
-          <p>
-            Revisa nuestros artículos y la cartelera semanal de salas independientes en un solo
-            lugar.
-          </p>
+          <p>Reúne artículos y la cartelera semanal de salas independientes en un solo lugar.</p>
           <button type="button" className="primary-button" onClick={onCatalog}>
             Descubrir la cartelera
           </button>
@@ -37,14 +35,6 @@ export function HomeView({ featured, error, onCatalog, onMovie }: HomeViewProps)
           <span>Explorar funciones</span>
           <span aria-hidden="true">↓</span>
         </button>
-      </section>
-
-      <section className="home-topic-bar" aria-label="Temas destacados">
-        <span>Destacado</span>
-        <span>Reportes</span>
-        <span>Salas</span>
-        <span>Cartelera semanal</span>
-        <span>Cine independiente</span>
       </section>
 
       <section id="destacados" className="editorial-section page-section">
@@ -98,17 +88,24 @@ export function HomeView({ featured, error, onCatalog, onMovie }: HomeViewProps)
             <h2>Funciones destacadas</h2>
           </div>
         </div>
-        {error && (
-          <p role="alert">No pudimos cargar las funciones destacadas. Inténtalo nuevamente.</p>
+        {featuredError ? (
+          <div className="state-card featured-error" role="alert">
+            <h3>No pudimos cargar las funciones destacadas</h3>
+            <p>La información no está disponible en este momento. Inténtalo nuevamente.</p>
+            <button type="button" onClick={onRetryFeatured}>
+              Reintentar
+            </button>
+          </div>
+        ) : (
+          <div className="movie-grid">
+            {featured.slice(0, 3).map((movie) => (
+              <MovieCard movie={movie} onOpen={onMovie} showFeaturedScore key={movie.id} />
+            ))}
+          </div>
         )}
-        <div className="movie-grid">
-          {featured.slice(0, 3).map((movie) => (
-            <MovieCard movie={movie} onOpen={onMovie} key={movie.id} />
-          ))}
-        </div>
       </section>
 
-      <section id="newsletter" className="newsletter-section">
+      <section className="newsletter-section">
         <div>
           <p className="eyebrow">Una vez por semana</p>
           <h2>La cartelera en tu correo.</h2>

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { demoGenres, demoMovies, demoVenues } from '../data/demoCatalog';
 import { buildPaginationItems } from '../utils/pagination';
 import { localDateValue } from '../utils/localDate';
-import { MovieGrid as CatalogView } from './CatalogView';
+import { CatalogView } from './CatalogView';
 
 const { fetchCatalog, fetchGenres, fetchVenues } = vi.hoisted(() => ({
   fetchCatalog: vi.fn(),
@@ -20,6 +20,7 @@ vi.mock('../api/catalogApi', () => ({
 
 describe('CatalogView', () => {
   beforeEach(() => {
+    window.history.replaceState({}, '', '/cartelera');
     fetchCatalog.mockReset().mockResolvedValue({
       items: demoMovies.slice(0, 2),
       total: 8,
@@ -55,6 +56,7 @@ describe('CatalogView', () => {
         expect.any(AbortSignal),
       ),
     );
+    expect(new URLSearchParams(window.location.search).get('buscar')).toBe('lobo');
 
     fireEvent.change(screen.getByLabelText('Sala'), {
       target: { value: 'sala-k' },
@@ -62,6 +64,24 @@ describe('CatalogView', () => {
     await waitFor(() =>
       expect(fetchCatalog).toHaveBeenLastCalledWith(
         expect.objectContaining({ search: 'lobo', venue: 'sala-k' }),
+        expect.any(AbortSignal),
+      ),
+    );
+    expect(new URLSearchParams(window.location.search).get('sala')).toBe('sala-k');
+
+    await userEvent.selectOptions(screen.getByLabelText('Ordenar por'), 'featured');
+    await waitFor(() =>
+      expect(fetchCatalog).toHaveBeenLastCalledWith(
+        expect.objectContaining({ search: 'lobo', venue: 'sala-k', sort: 'featured', page: 1 }),
+        expect.any(AbortSignal),
+      ),
+    );
+    expect(new URLSearchParams(window.location.search).get('orden')).toBe('destacados');
+
+    await userEvent.selectOptions(screen.getByLabelText('Ordenar por'), 'alphabetical-desc');
+    await waitFor(() =>
+      expect(fetchCatalog).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'alphabetical-desc', page: 1 }),
         expect.any(AbortSignal),
       ),
     );
@@ -79,6 +99,57 @@ describe('CatalogView', () => {
         expect.any(AbortSignal),
       ),
     );
+    expect(window.location.search).toBe('');
+  });
+
+  it('restaura filtros desde un enlace compartido y los conserva al volver a montar', async () => {
+    window.history.replaceState(
+      {},
+      '',
+      '/cartelera?buscar=cine+chileno&sala=sala-k&genero=drama&orden=alfabetico_asc&pagina=2',
+    );
+
+    const { unmount } = render(<CatalogView onMovie={() => undefined} />);
+
+    await waitFor(() =>
+      expect(fetchCatalog).toHaveBeenLastCalledWith(
+        {
+          search: 'cine chileno',
+          venue: 'sala-k',
+          genre: 'drama',
+          sort: 'alphabetical-asc',
+          page: 2,
+          pageSize: 30,
+        },
+        expect.any(AbortSignal),
+      ),
+    );
+    expect(screen.getByLabelText('Buscar película o dirección')).toHaveValue('cine chileno');
+    expect(screen.getByLabelText('Sala')).toHaveValue('sala-k');
+    expect(screen.getByRole('combobox', { name: 'Género' })).toHaveValue('drama');
+
+    unmount();
+    render(<CatalogView onMovie={() => undefined} />);
+
+    expect(screen.getByLabelText('Buscar película o dirección')).toHaveValue('cine chileno');
+    expect(window.location.search).toContain('buscar=cine+chileno');
+  });
+
+  it('sincroniza la vista cuando cambia la URL mediante el historial', async () => {
+    render(<CatalogView onMovie={() => undefined} />);
+    await screen.findByText('8 películas encontradas');
+
+    window.history.replaceState({}, '', '/cartelera?fecha=2026-09-18&horario=20%3A30');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+
+    expect(await screen.findByLabelText('Fecha')).toHaveValue('2026-09-18');
+    expect(screen.getByLabelText('Horario')).toHaveValue('20:30');
+    await waitFor(() =>
+      expect(fetchCatalog).toHaveBeenLastCalledWith(
+        expect.objectContaining({ date: '2026-09-18', time: '20:30', page: 1 }),
+        expect.any(AbortSignal),
+      ),
+    );
   });
 
   it('permite desplegar y contraer los filtros', async () => {
@@ -92,8 +163,8 @@ describe('CatalogView', () => {
       'aria-expanded',
       'true',
     );
-    expect(screen.queryByLabelText('Horario')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Fecha')).toHaveAttribute('min', localDateValue());
+    expect(screen.getByLabelText('Ordenar por')).toHaveValue('upcoming');
   });
 
   it('muestra origen demo y permite avanzar de página', async () => {
@@ -173,6 +244,17 @@ describe('CatalogView', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('API no disponible');
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(fetchCatalog).toHaveBeenCalledTimes(2);
+  });
+
+  it('reemplaza el error técnico de red por un mensaje amigable', async () => {
+    fetchCatalog.mockReset().mockRejectedValue(new TypeError('Failed to fetch'));
+    render(<CatalogView onMovie={() => undefined} />);
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(
+      'La cartelera no está disponible en este momento. Inténtalo nuevamente en unos minutos.',
+    );
+    expect(alert).not.toHaveTextContent('Failed to fetch');
   });
 });
 

@@ -84,6 +84,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'Una joven escapa de una colonia alemana y se refugia en una casa donde la realidad comienza a transformarse.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[2]!, demoGenres[3]!],
     screenings: [
       screening(1, '2026-08-01', '18:00', demoVenues[0]!),
@@ -101,6 +104,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'Un investigador privado contrata a un hombre mayor para observar desde dentro la vida cotidiana de una residencia.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[1]!, demoGenres[3]!],
     screenings: [
       screening(3, '2026-08-01', '19:30', demoVenues[1]!),
@@ -118,6 +124,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'En el desierto de Atacama, astrónomos y familiares de detenidos desaparecidos buscan respuestas mirando hacia el pasado.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[1]!, demoGenres[3]!],
     screenings: [screening(5, '2026-08-02', '17:00', demoVenues[2]!)],
     updatedAt: '2026-07-27T12:00:00.000Z',
@@ -132,6 +141,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'Marina enfrenta el duelo y los prejuicios después de la muerte repentina de su pareja.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[0]!, demoGenres[3]!],
     screenings: [screening(6, '2026-08-03', '18:30', demoVenues[1]!)],
     updatedAt: '2026-07-27T12:00:00.000Z',
@@ -146,6 +158,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'Tres jinetes atraviesan Tierra del Fuego para delimitar las tierras de un poderoso terrateniente.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[0]!, demoGenres[3]!],
     screenings: [screening(7, '2026-08-04', '21:00', demoVenues[0]!)],
     updatedAt: '2026-07-27T12:00:00.000Z',
@@ -160,6 +175,9 @@ export const demoMovies: MovieDetailDto[] = [
     synopsis:
       'El océano y la memoria de Chile se conectan a través de relatos indígenas y episodios de su historia reciente.',
     posterUrl: null,
+    tmdbRating: null,
+    tmdbVoteCount: null,
+    tmdbPopularity: null,
     genres: [demoGenres[1]!, demoGenres[3]!],
     screenings: [screening(8, '2026-08-03', '20:15', demoVenues[2]!)],
     updatedAt: '2026-07-27T12:00:00.000Z',
@@ -172,6 +190,7 @@ export interface DemoCatalogFilters {
   venue?: string | undefined;
   genre?: string | undefined;
   search?: string | undefined;
+  sort?: 'upcoming' | 'featured' | 'alphabetical-asc' | 'alphabetical-desc' | undefined;
   page: number;
   pageSize: number;
 }
@@ -200,7 +219,32 @@ export function filterDemoMovies(filters: DemoCatalogFilters): {
         (!search ||
           movie.title.toLocaleLowerCase('es-CL').includes(search) ||
           movie.director?.toLocaleLowerCase('es-CL').includes(search)),
-    );
+    )
+    .sort((left, right) => {
+      const titleDifference = left.title.localeCompare(right.title, 'es-CL', {
+        sensitivity: 'base',
+      });
+      if (filters.sort === 'alphabetical-asc') return titleDifference;
+      if (filters.sort === 'alphabetical-desc') return -titleDifference;
+
+      if (filters.sort === 'featured') {
+        const featuredScore = (movie: MovieSummaryDto) => {
+          const rating = movie.tmdbRating ?? 0;
+          const votes = movie.tmdbVoteCount ?? 0;
+          return votes > 0 ? (votes / (votes + 50)) * rating + (50 / (votes + 50)) * 5 : 0;
+        };
+        const scoreDifference = featuredScore(right) - featuredScore(left);
+        if (scoreDifference !== 0) return scoreDifference;
+
+        const popularityDifference = (right.tmdbPopularity ?? 0) - (left.tmdbPopularity ?? 0);
+        if (popularityDifference !== 0) return popularityDifference;
+      }
+
+      const screeningDifference = (left.screenings[0]?.startsAt ?? '').localeCompare(
+        right.screenings[0]?.startsAt ?? '',
+      );
+      return screeningDifference || titleDifference;
+    });
   const offset = (filters.page - 1) * filters.pageSize;
 
   return {

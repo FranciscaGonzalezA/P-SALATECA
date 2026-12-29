@@ -26,6 +26,9 @@ interface CatalogRow extends RowDataPacket {
   duration_minutes: number | null;
   director: string | null;
   synopsis: string | null;
+  tmdb_vote_average: number | null;
+  tmdb_vote_count: number | null;
+  tmdb_popularity: number | null;
   movie_updated_at: string;
   poster_url: string | null;
   genre_id: number | null;
@@ -140,6 +143,9 @@ function mapMovies(rows: readonly CatalogRow[]): MovieSummaryDto[] {
         director: row.director,
         synopsis: row.synopsis,
         posterUrl: row.poster_url,
+        tmdbRating: row.tmdb_vote_average,
+        tmdbVoteCount: row.tmdb_vote_count,
+        tmdbPopularity: row.tmdb_popularity,
         genres: [],
         screenings: [],
         genreIds: new Set<number>(),
@@ -178,6 +184,9 @@ function mapMovies(rows: readonly CatalogRow[]): MovieSummaryDto[] {
     director: movie.director,
     synopsis: movie.synopsis,
     posterUrl: movie.posterUrl,
+    tmdbRating: movie.tmdbRating ?? null,
+    tmdbVoteCount: movie.tmdbVoteCount ?? null,
+    tmdbPopularity: movie.tmdbPopularity ?? null,
     genres: movie.genres,
     screenings: movie.screenings,
   }));
@@ -186,7 +195,7 @@ function mapMovies(rows: readonly CatalogRow[]): MovieSummaryDto[] {
 function buildWhere(filters: CatalogFilters): { sql: string; values: Array<string | number> } {
   const conditions = [
     `s.status = 'scheduled'`,
-    `m.content_type = 'movie'`,
+    `m.content_type = 'movie' AND m.is_deleted = FALSE`,
     `s.screening_date >= CURRENT_DATE()`,
     `v.region_code = 'CL-RM'`,
   ];
@@ -260,6 +269,9 @@ const catalogSelect = `
     m.duration_minutes,
     m.director,
     m.synopsis,
+    CAST(m.tmdb_vote_average AS DOUBLE) AS tmdb_vote_average,
+    m.tmdb_vote_count,
+    CAST(m.tmdb_popularity AS DOUBLE) AS tmdb_popularity,
     m.updated_at AS movie_updated_at,
     poster.original_url AS poster_url,
     g.id AS genre_id,
@@ -332,13 +344,39 @@ export class MysqlCatalogRepository implements CatalogRepository {
       return { items: [], total: 0 };
     }
 
+    const catalogOrder = (() => {
+      if (filters.sort === 'featured') {
+        return `
+          CASE
+            WHEN
+              m.tmdb_vote_average IS NULL
+              OR m.tmdb_vote_count IS NULL
+              OR m.tmdb_vote_count = 0
+            THEN 0
+            ELSE
+              (m.tmdb_vote_count / (m.tmdb_vote_count + 50.0)) * m.tmdb_vote_average
+              + (50.0 / (m.tmdb_vote_count + 50.0)) * 5.0
+          END DESC,
+          COALESCE(m.tmdb_popularity, 0) DESC,
+          MIN(s.starts_at),
+          m.title
+        `;
+      }
+      if (filters.sort === 'alphabetical-asc') {
+        return 'm.title ASC, MIN(s.starts_at)';
+      }
+      if (filters.sort === 'alphabetical-desc') {
+        return 'm.title DESC, MIN(s.starts_at)';
+      }
+      return 'MIN(s.starts_at), m.title';
+    })();
     const [movieIdRows] = await this.pool.execute<MovieIdRow[]>(
       `
         SELECT m.id
         ${joins}
         WHERE ${where.sql}
         GROUP BY m.id, m.title
-        ORDER BY MIN(s.starts_at), m.title
+        ORDER BY ${catalogOrder}
         ${pagination}
       `,
       where.values,
@@ -368,7 +406,7 @@ export class MysqlCatalogRepository implements CatalogRepository {
     const [rows] = await this.pool.execute<CatalogRow[]>(
       `
         ${catalogSelect}
-        WHERE m.id = ? AND m.content_type = 'movie'
+        WHERE m.id = ? AND m.content_type = 'movie' AND m.is_deleted = FALSE
         ORDER BY s.screening_date, s.screening_time, g.name
       `,
       [movieId],
@@ -391,7 +429,7 @@ export class MysqlCatalogRepository implements CatalogRepository {
         ${catalogSelect}
         WHERE
           m.id = ?
-          AND m.content_type = 'movie'
+          AND m.content_type = 'movie' AND m.is_deleted = FALSE
           AND s.status = 'scheduled'
           AND s.screening_date >= CURRENT_DATE()
         ORDER BY s.screening_date, s.screening_time

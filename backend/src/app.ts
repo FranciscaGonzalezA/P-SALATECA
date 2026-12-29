@@ -1,3 +1,10 @@
+import helmet from 'helmet';
+import { operationalHeaders, rateLimiter } from './middleware/operational.js';
+import { createAdminMoviesRouter } from './modules/movies/adminMovies.routes.js';
+import { MysqlAdminMoviesRepository } from './modules/movies/mysqlAdminMoviesRepository.js';
+import { createAdminVenuesRouter } from './modules/venues/adminVenues.routes.js';
+import { AdminVenuesService } from './modules/venues/adminVenues.service.js';
+import { MysqlAdminVenuesRepository } from './modules/venues/mysqlAdminVenuesRepository.js';
 import cors from 'cors';
 import express, { type Express } from 'express';
 import { env } from './config/env.js';
@@ -38,6 +45,9 @@ export function createApp(): Express {
       : undefined;
 
   app.disable('x-powered-by');
+  app.use(operationalHeaders);
+  if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
+  app.use(helmet());
   app.use(
     cors({
       origin: env.FRONTEND_ORIGIN,
@@ -45,16 +55,22 @@ export function createApp(): Express {
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     }),
   );
+  app.use(rateLimiter(env.RATE_LIMIT_MAX));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/v1', (_request, response) => {
     response.json({ name: 'Cine Arte API', version: 'v1' });
   });
+  app.get('/api/v1/health/live', (_request, response) => response.json({ status: 'ok' }));
+  app.use('/api/v1/health/ready', healthRouter);
   app.use('/api/v1/health', healthRouter);
   app.use('/api/v1', createAuthRouter(authService));
   app.use('/api/v1', createCatalogRouter());
   app.use('/api/v1', createPostsRouter(postsService));
   app.use('/api/v1', createAdminPostsRouter(authService, postsService));
+  const venuesService = new AdminVenuesService(new MysqlAdminVenuesRepository());
+  app.use('/api/v1', createAdminMoviesRouter(authService, new MysqlAdminMoviesRepository()));
+  app.use('/api/v1', createAdminVenuesRouter(authService, venuesService));
   app.use(
     '/api/v1',
     createAdminIngestionRouter(authService, new MysqlIngestionRepository(), metadataService),

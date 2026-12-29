@@ -26,12 +26,10 @@ function statusLabel(status: ScreeningImportResultDto['status']): string {
 type ExcelImporter = typeof uploadScreeningsExcel;
 
 interface AdminScreeningsImportProps {
-  onImported?: () => void;
   importer?: ExcelImporter;
 }
 
 export function AdminScreeningsImport({
-  onImported,
   importer = uploadScreeningsExcel,
 }: AdminScreeningsImportProps) {
   const [file, setFile] = useState<File | null>(null);
@@ -50,7 +48,6 @@ export function AdminScreeningsImport({
     setResult(null);
     try {
       setResult(await importer(file));
-      onImported?.();
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -125,10 +122,6 @@ export function AdminScreeningsImport({
             <div>
               <dt>Actualizadas</dt>
               <dd>{result.updated}</dd>
-            </div>
-            <div>
-              <dt>Canceladas</dt>
-              <dd>{result.cancelled ?? 0}</dd>
             </div>
             <div>
               <dt>Duplicadas</dt>

@@ -7,8 +7,8 @@ import {
   updateAdminPost,
 } from '../api/adminPostsApi';
 import { fetchPost, fetchPosts } from '../api/postsApi';
-import { VenueValidation } from '../components/VenueValidation';
 import { AdminScreeningsImport } from '../components/AdminScreeningsImport';
+import { AdminVenueValidation } from '../components/AdminVenueValidation';
 
 interface AdminViewProps {
   user: AuthenticatedUserDto;
@@ -25,7 +25,6 @@ const emptyPost: AdminPostInputDto = {
 };
 
 export function AdminView({ user, onLogout }: AdminViewProps) {
-  const [revision, refresh] = useState(0);
   const [posts, setPosts] = useState<PostSummaryDto[]>([]);
   const [form, setForm] = useState<AdminPostInputDto>(emptyPost);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -168,8 +167,8 @@ export function AdminView({ user, onLogout }: AdminViewProps) {
         </div>
       )}
 
-      <AdminScreeningsImport onImported={() => refresh((n) => n + 1)} />
-      <VenueValidation key={revision} />
+      <AdminScreeningsImport />
+      <AdminVenueValidation />
 
       <div className="admin-layout">
         <aside className="admin-post-list" aria-label="Publicaciones existentes">

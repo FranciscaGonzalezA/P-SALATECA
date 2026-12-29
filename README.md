@@ -1,11 +1,11 @@
 # SALATECA
 
-La cartelera de cine independiente de la Región Metropolitana usa la interfaz de P-SALATECA2 y la API de SALATECA. En `/cartelera` se puede cambiar de día y descargar las funciones visibles del día en formato iCalendar. **Filtrar cartelera → Ver tarjetas** abre la vista por película con ordenamiento. El enlace **Programa por día** vuelve a la vista semanal. Ambas vistas comparten filtros y paginación.
+Esta rama recupera el backend TypeScript de P-SALATECA2 (commit d6f223e, árbol de backend idéntico al de 3f069b6). La interfaz corresponde a salateca.rpayweb.cl y mantiene la cartelera por tarjetas, sus filtros y el panel administrativo.
 
 ## Estructura
 
-- `frontend/src` contiene vistas y componentes React, el cliente HTTP y la lógica compartida en `hooks/useCatalog.ts`. El módulo de películas se carga al entrar al panel.
-- `backend/src` combina módulos TypeScript y JavaScript con Express. Mantiene las rutas administrativas de películas, publicaciones, salas, carga Excel y recuperación de contraseña.
+- `frontend/src` contiene vistas y componentes React, el cliente HTTP en `api` y el panel de películas en `adminMovies.js`.
+- `backend/src` usa Express. Sobre la base original se integraron el orden de cartelera, la exclusión de películas eliminadas, la reutilización de películas al importar Excel, la protección de solicitudes y las rutas administrativas de películas, publicaciones, salas, carga Excel y recuperación de contraseña.
 - `packages/contracts` define los tipos compartidos. La compilación recursiva construye este paquete antes que las aplicaciones.
 - `database/migrations` mantiene las 16 migraciones del proyecto actual. Revisa [la migración 016](docs/admin-movies.md) antes de actualizar una instalación existente.
 - `scraper` incluye normalización y pruebas. La carga habitual sigue siendo XLSX. No hay conectores productivos habilitados.

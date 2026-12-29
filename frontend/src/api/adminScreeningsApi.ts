@@ -1,6 +1,6 @@
+import { apiBaseUrl } from './base';
 import type { ApiErrorResponse, ApiResponse, ScreeningImportResultDto } from '@salateca/contracts';
 
-import { apiBaseUrl } from './base';
 const xlsxMimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 export class AdminScreeningsApiError extends Error {

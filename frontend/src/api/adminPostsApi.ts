@@ -1,11 +1,10 @@
+import { apiBaseUrl } from './base';
 import type {
   AdminPostInputDto,
   ApiErrorResponse,
   ApiResponse,
   PostDetailDto,
 } from '@salateca/contracts';
-
-import { apiBaseUrl } from './base';
 
 export class AdminPostsApiError extends Error {
   constructor(

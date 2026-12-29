@@ -52,7 +52,7 @@ export function SiteChrome({
     : navigationItems;
 
   return (
-    <div className={`site-shell route-${currentRoute} ${railExpanded ? 'is-rail-expanded' : ''}`}>
+    <div className={`site-shell ${railExpanded ? 'is-rail-expanded' : ''}`}>
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
@@ -166,29 +166,6 @@ export function SiteChrome({
           <span className="side-rail-label" aria-hidden={!railExpanded}>
             Contacto
           </span>
-        </a>
-      </aside>
-
-      <aside className="interest-rail" aria-label="Elementos de interés">
-        <a className="interest-rail-item" href="#destacados">
-          <span aria-hidden="true">◆</span>
-          <span>Destacados</span>
-        </a>
-        <button
-          className={`interest-rail-item ${currentRoute === 'catalog' ? 'is-current' : ''}`}
-          type="button"
-          onClick={() => navigate('catalog')}
-        >
-          <span aria-hidden="true">▦</span>
-          <span>Cartelera</span>
-        </button>
-        <a className="interest-rail-item" href="#newsletter">
-          <span aria-hidden="true">✉</span>
-          <span>Newsletter</span>
-        </a>
-        <a className="interest-rail-item" href="#contacto">
-          <span aria-hidden="true">♡</span>
-          <span>Contacto</span>
         </a>
       </aside>
 

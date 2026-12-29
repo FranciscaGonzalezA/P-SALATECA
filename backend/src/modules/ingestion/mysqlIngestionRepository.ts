@@ -284,6 +284,32 @@ class MysqlIngestionTransaction implements IngestionTransaction {
   }
 
   private async findOrCreateMovie(screening: NormalizedScreeningDto): Promise<number> {
+    // Excel does not include a release year. Once metadata enrichment fills that
+    // field, an INSERT keyed by (canonical_title, release_year) would otherwise
+    // create a second, yearless movie on the next import.
+    const [existingMovies] = await this.connection.execute<(RowDataPacket & { id: number })[]>(
+      `
+        SELECT id
+        FROM movies
+        WHERE canonical_title = ?
+        ORDER BY
+          tmdb_id IS NULL ASC,
+          release_year IS NULL ASC,
+          metadata_synced_at IS NULL ASC,
+          id ASC
+        LIMIT 1
+        FOR UPDATE
+      `,
+      [screening.movieKey],
+    );
+    const existingMovie = existingMovies[0];
+    if (existingMovie) {
+      await this.connection.execute(`UPDATE movies SET title = ? WHERE id = ?`, [
+        screening.movieTitle,
+        existingMovie.id,
+      ]);
+      return existingMovie.id;
+    }
     const [result] = await this.connection.execute<ResultSetHeader>(
       `
         INSERT INTO movies (title, canonical_title)
