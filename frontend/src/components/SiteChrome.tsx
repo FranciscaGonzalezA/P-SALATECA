@@ -100,7 +100,7 @@ export function SiteChrome({
         <p className="menu-eyebrow">Explora Salateca</p>
         {visibleNavigationItems.map((item) => (
           <button
-            className={currentRoute === item.route ? 'is-current' : ''}
+            aria-current={currentRoute === item.route ? 'page' : undefined}
             type="button"
             onClick={() => navigate(item.route)}
             key={item.route}
