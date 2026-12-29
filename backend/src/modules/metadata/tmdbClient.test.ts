@@ -52,9 +52,6 @@ describe('TmdbClient', () => {
       status: 'found',
       metadata: {
         tmdbId: 1,
-        tmdbVoteAverage: null,
-        tmdbVoteCount: null,
-        tmdbPopularity: null,
         originalTitle: 'La casa lobo',
         releaseYear: 2018,
         durationMinutes: 75,
@@ -81,14 +78,7 @@ describe('TmdbClient', () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(
-        jsonResponse({
-          overview: 'Sinopsis',
-          poster_path: '/poster.jpg',
-          id: 1,
-          original_title: 'Gloria',
-        }),
-      );
+      .mockResolvedValueOnce(jsonResponse({ id: 1, original_title: 'Gloria' }));
     const client = new TmdbClient({ apiKey: 'key', fetchImpl });
 
     await expect(client.findByTitle('Glória')).resolves.toMatchObject({
@@ -113,14 +103,7 @@ describe('TmdbClient', () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(
-        jsonResponse({
-          overview: 'Sinopsis',
-          poster_path: '/poster.jpg',
-          id: 142,
-          original_title: 'Brokeback Mountain',
-        }),
-      );
+      .mockResolvedValueOnce(jsonResponse({ id: 142, original_title: 'Brokeback Mountain' }));
     const client = new TmdbClient({ readAccessToken: 'token', fetchImpl });
 
     await expect(client.findByTitle('Secreto en la montaña')).resolves.toMatchObject({
@@ -144,9 +127,7 @@ describe('TmdbClient', () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(
-        jsonResponse({ overview: 'Sinopsis', poster_path: '/poster.jpg', id: 277834 }),
-      );
+      .mockResolvedValueOnce(jsonResponse({ id: 277834 }));
     const client = new TmdbClient({ readAccessToken: 'token', fetchImpl });
 
     await expect(client.findByTitle('PLANÉTA DEL TESORO')).resolves.toMatchObject({
@@ -170,9 +151,7 @@ describe('TmdbClient', () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(
-        jsonResponse({ overview: 'Sinopsis', poster_path: '/poster.jpg', id: 9479 }),
-      );
+      .mockResolvedValueOnce(jsonResponse({ id: 9479 }));
     const client = new TmdbClient({ readAccessToken: 'token', fetchImpl });
 
     await expect(client.findByTitle('El extraño mundo de Jack (doblada)')).resolves.toMatchObject({
@@ -193,14 +172,7 @@ describe('TmdbClient', () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(
-        jsonResponse({
-          overview: 'Sinopsis',
-          poster_path: '/poster.jpg',
-          id: 2,
-          release_date: '1989-06-23',
-        }),
-      );
+      .mockResolvedValueOnce(jsonResponse({ id: 2, release_date: '1989-06-23' }));
     const client = new TmdbClient({ readAccessToken: 'token', fetchImpl });
 
     await expect(client.findByTitle('Batman (1989)')).resolves.toMatchObject({
@@ -228,8 +200,6 @@ describe('TmdbClient', () => {
       .mockResolvedValueOnce(
         jsonResponse({
           id: 142,
-          overview: 'Sinopsis',
-          poster_path: '/poster.jpg',
           original_title: 'Brokeback Mountain',
           release_date: '2005-09-10',
           alternative_titles: { titles: [{ title: 'Secreto en la montaña' }] },

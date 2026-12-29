@@ -47,12 +47,7 @@ export function createAdminIngestionRouter(
         const targetsByTitle = new Map<string, MovieMetadataTarget>();
         for (const record of records) {
           const parsed = parseNormalizedScreening(record.normalizedPayload);
-          if (
-            parsed.success &&
-            !record.validationIssues?.length &&
-            parsed.data.status !== 'cancelled' &&
-            !targetsByTitle.has(parsed.data.movieKey)
-          ) {
+          if (parsed.success && !targetsByTitle.has(parsed.data.movieKey)) {
             targetsByTitle.set(parsed.data.movieKey, {
               title: parsed.data.movieTitle,
               canonicalTitle: parsed.data.movieKey,

@@ -59,7 +59,6 @@ describe('createCatalogRouter', () => {
       venue: 'sala-k',
       genre: 'animacion',
       search: 'lobo',
-      sort: 'upcoming',
       page: 2,
       pageSize: 6,
     });

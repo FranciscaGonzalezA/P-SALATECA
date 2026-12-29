@@ -42,14 +42,7 @@ describe('MovieMetadataService', () => {
         .fn()
         .mockResolvedValueOnce(storedMovie())
         .mockResolvedValueOnce(
-          storedMovie({
-            id: 2,
-            tmdbId: 9,
-            metadataSyncedAt: new Date(),
-            tmdbVoteAverage: 7,
-            tmdbVoteCount: 40,
-            tmdbPopularity: 8,
-          }),
+          storedMovie({ id: 2, tmdbId: 9, metadataSyncedAt: new Date('2026-08-01') }),
         ),
       saveMetadata: vi.fn(),
     };

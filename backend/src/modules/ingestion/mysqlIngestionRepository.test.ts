@@ -101,19 +101,13 @@ describe('MysqlIngestionRepository', () => {
       await transaction.markStaging(30, 'rejected', [
         { field: 'record', code: 'invalid', message: 'Inválido' },
       ]);
-      await transaction.finishRun(
-        20,
-        'partially_succeeded',
-        {
-          processed: 2,
-          inserted: 1,
-          updated: 0,
-          rejected: 1,
-          duplicates: 0,
-          cancelled: 0,
-        },
-        [],
-      );
+      await transaction.finishRun(20, 'partially_succeeded', {
+        processed: 2,
+        inserted: 1,
+        updated: 0,
+        rejected: 1,
+        duplicates: 0,
+      });
     });
 
     expect(connection.execute).toHaveBeenCalledTimes(6);
@@ -142,7 +136,7 @@ describe('MysqlIngestionRepository', () => {
     connection.execute.mockImplementation((sql: string) => {
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
-      if (sql.includes('FROM screenings')) return Promise.resolve([[]]);
+      if (sql.includes('SELECT id, source_id')) return Promise.resolve([[]]);
       return Promise.resolve([{}]);
     });
 
@@ -156,14 +150,11 @@ describe('MysqlIngestionRepository', () => {
     connection.execute.mockImplementation((sql: string) => {
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
-      if (sql.includes('FROM screenings')) {
+      if (sql.includes('SELECT id, source_id')) {
         return Promise.resolve([
           [
             {
               id: 9,
-              starts_at: new Date(screening.startsAt),
-              stable_id: null,
-              status: 'scheduled',
               source_id: 10,
               official_url: screening.sourceUrl,
               language: screening.language,
@@ -184,14 +175,11 @@ describe('MysqlIngestionRepository', () => {
     connection.execute.mockImplementation((sql: string) => {
       if (sql.includes('INSERT INTO movies')) return Promise.resolve([{ insertId: 7 }]);
       if (sql.includes('INSERT INTO venues')) return Promise.resolve([{ insertId: 8 }]);
-      if (sql.includes('FROM screenings')) {
+      if (sql.includes('SELECT id, source_id')) {
         return Promise.resolve([
           [
             {
               id: 9,
-              starts_at: new Date(screening.startsAt),
-              stable_id: null,
-              status: 'scheduled',
               source_id: 99,
               official_url: 'https://old.example.com',
               language: null,
