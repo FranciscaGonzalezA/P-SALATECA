@@ -1,0 +1,51 @@
+{
+  "url": "https://salateca.rpayweb.cl/",
+  "texto_busqueda": "Vida",
+  "timeout_ms": 12000,
+  "timeout_interaccion_ms": 3500,
+  "pausa_escenario_ms": 1200,
+  "selectores": {
+    "tarjetas": [
+      ".catalog-page .movie-card"
+    ],
+    "resultados": [
+      "[data-testid='catalog-results']",
+      "[class*='catalog-results']"
+    ],
+    "busqueda": [
+      "input[type='search']",
+      "input[placeholder*='Buscar']",
+      "input[placeholder*='buscar']",
+      "input[aria-label*='Buscar']",
+      "input[aria-label*='buscar']",
+      "input[placeholder*='película' i]",
+      "input[placeholder*='título' i]",
+      "input[aria-label*='película' i]"
+    ],
+    "filtros": [
+      "#catalog-venue",
+      "#catalog-genre",
+      "select[name='genre']",
+      "select[name='genero']",
+      "select[name='sala']",
+      "select[name='fecha']",
+      "select[name='horario']"
+    ],
+    "detalle": [
+      "a[href^='/peliculas/']",
+      "[data-testid='movie-card'] a",
+      ".movie-card a",
+      "[class*='MovieCard'] a",
+      "a[href*='/pelicula/']",
+      "a[href*='/movie/']",
+      "button:has-text('Ver detalle')",
+      "a:has-text('Ver detalle')"
+    ],
+    "detalle_contenido": [
+      "[data-testid='movie-detail']",
+      "[role='dialog']",
+      "[class*='movie-detail']",
+      "[class*='MovieDetail']"
+    ]
+  }
+}

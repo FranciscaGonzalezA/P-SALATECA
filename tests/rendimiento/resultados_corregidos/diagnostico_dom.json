@@ -1,0 +1,624 @@
+{
+  "http_errors": [
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    },
+    {
+      "status": 401,
+      "url": "https://api.rpayweb.cl/api/v1/auth/me"
+    }
+  ],
+  "escritorio": {
+    "url": "https://salateca.rpayweb.cl/cartelera",
+    "title": "Salateca de cine",
+    "inputs": [
+      {
+        "type": "search",
+        "placeholder": "Ej. cine chileno",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-search\" placeholder=\"Ej. cine chileno\" type=\"search\" value=\"\">"
+      },
+      {
+        "type": "date",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-date\" min=\"2026-11-08\" type=\"date\" value=\"\">"
+      },
+      {
+        "type": "time",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-time\" type=\"time\" value=\"\">"
+      }
+    ],
+    "selects": [
+      {
+        "outer": "<select id=\"catalog-venue\"><option value=\"\">Todas las salas</option><option value=\"auditorio-de-maipu-alberto-llona-1899\">Auditorio de Maipú Alberto Llona 1899</option><option value=\"auditorio-municipal-de-maipu\">Auditorio Municipal de Maipú</option><option value=\"campus-el-claustro-u-mayor\">Campus El Claustro, U. Mayor</option><option value=\"campus-el-claustro-universidad-mayor\">Campus El Claustro, Universidad Mayor</option><option value=\"casa-d"
+      },
+      {
+        "outer": "<select id=\"catalog-genre\"><option value=\"\">Todos los géneros</option><option value=\"accion\">Acción</option><option value=\"animacion\">Animación</option><option value=\"aventura\">Aventura</option><option value=\"belica\">Bélica</option><option value=\"ciencia-ficcion\">Ciencia ficción</option><option value=\"comedia\">Comedia</option><option value=\"crimen\">Crimen</option><option value=\"documental\">Documental</option><option value=\"drama\">Drama</option><o"
+      },
+      {
+        "outer": "<select id=\"catalog-sort\"><option value=\"upcoming\">Próximas funciones</option><option value=\"featured\">Destacadas</option><option value=\"alphabetical-asc\">Alfabético A–Z</option><option value=\"alphabetical-desc\">Alfabético Z–A</option></select>"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "☰Abrir menú",
+        "outer": "<button class=\"menu-button\" type=\"button\"><span aria-hidden=\"true\">☰</span><span class=\"sr-only\">Abrir menú</span></button>"
+      },
+      {
+        "text": "Salateca\nde cine",
+        "outer": "<button class=\"brand-button\" type=\"button\"><span class=\"brand-name\">Salateca</span><span class=\"brand-subtitle\">de cine</span></button>"
+      },
+      {
+        "text": "VER CARTELERA",
+        "outer": "<button class=\"catalog-shortcut\" type=\"button\">Ver cartelera</button>"
+      },
+      {
+        "text": "×",
+        "outer": "<button class=\"menu-close\" type=\"button\" aria-label=\"Cerrar menú\">×</button>"
+      },
+      {
+        "text": "⌂Inicio",
+        "outer": "<button class=\"\" type=\"button\"><span aria-hidden=\"true\">⌂</span>Inicio</button>"
+      },
+      {
+        "text": "▤Cartelera",
+        "outer": "<button class=\"is-current\" type=\"button\"><span aria-hidden=\"true\">▤</span>Cartelera</button>"
+      },
+      {
+        "text": "✦Posts",
+        "outer": "<button class=\"\" type=\"button\"><span aria-hidden=\"true\">✦</span>Posts</button>"
+      },
+      {
+        "text": "›",
+        "outer": "<button class=\"side-rail-toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Expandir barra lateral\" title=\"Expandir barra lateral\"><span aria-hidden=\"true\">›</span></button>"
+      },
+      {
+        "text": "⌂\nInicio",
+        "outer": "<button class=\"side-rail-item \" type=\"button\" aria-label=\"Inicio\" title=\"Inicio\"><span class=\"side-rail-icon\" aria-hidden=\"true\">⌂</span><span class=\"side-rail-label\" aria-hidden=\"true\">Inicio</span></button>"
+      },
+      {
+        "text": "▤\nCartelera",
+        "outer": "<button class=\"side-rail-item is-current\" type=\"button\" aria-label=\"Cartelera\" title=\"Cartelera\"><span class=\"side-rail-icon\" aria-hidden=\"true\">▤</span><span class=\"side-rail-label\" aria-hidden=\"true\">Cartelera</span></button>"
+      },
+      {
+        "text": "✦\nPosts",
+        "outer": "<button class=\"side-rail-item \" type=\"button\" aria-label=\"Posts\" title=\"Posts\"><span class=\"side-rail-icon\" aria-hidden=\"true\">✦</span><span class=\"side-rail-label\" aria-hidden=\"true\">Posts</span></button>"
+      },
+      {
+        "text": "Filtros",
+        "outer": "<button type=\"button\" class=\"filter-toggle\" aria-controls=\"catalog-filters\" aria-expanded=\"false\" aria-label=\"Mostrar filtros\"><span>Filtros</span></button>"
+      },
+      {
+        "text": "Limpiar filtros",
+        "outer": "<button type=\"button\" class=\"clear-button\">Limpiar filtros</button>"
+      },
+      {
+        "text": "← Anterior",
+        "outer": "<button type=\"button\" class=\"pagination-direction is-previous\" disabled=\"\">← Anterior</button>"
+      },
+      {
+        "text": "1",
+        "outer": "<button type=\"button\" class=\"pagination-page is-current\" aria-label=\"Página 1, actual\" aria-current=\"page\">1</button>"
+      },
+      {
+        "text": "2",
+        "outer": "<button type=\"button\" class=\"pagination-page\" aria-label=\"Ir a la página 2\">2</button>"
+      },
+      {
+        "text": "Siguiente →",
+        "outer": "<button type=\"button\" class=\"pagination-direction is-next\">Siguiente →</button>"
+      },
+      {
+        "text": "Alto contraste",
+        "outer": "<button type=\"button\" aria-pressed=\"false\">Alto contraste</button>"
+      },
+      {
+        "text": "A−",
+        "outer": "<button type=\"button\" aria-label=\"Reducir tamaño del texto\">A−</button>"
+      },
+      {
+        "text": "A",
+        "outer": "<button type=\"button\" aria-label=\"Restablecer tamaño del texto\">A</button>"
+      },
+      {
+        "text": "A+",
+        "outer": "<button type=\"button\" aria-label=\"Aumentar tamaño del texto\">A+</button>"
+      }
+    ],
+    "links": [
+      {
+        "text": "Saltar al contenido",
+        "href": "#main-content"
+      },
+      {
+        "text": "✉Contacto",
+        "href": "#contacto"
+      },
+      {
+        "text": "◆\nDestacados",
+        "href": "#destacados"
+      },
+      {
+        "text": "✉\nContacto",
+        "href": "#contacto"
+      },
+      {
+        "text": "Henry Selick · 101 min\n\nPróxima función\n2026-11-08 · 15:00\nC",
+        "href": "/peliculas/822"
+      },
+      {
+        "text": "Guillermo Quintero · 97 min\n\nPróxima función\n2026-11-08 · 15",
+        "href": "/peliculas/864"
+      },
+      {
+        "text": "Martin McDonagh · 118 min\n\nPróxima función\n2026-11-08 · 17:0",
+        "href": "/peliculas/809"
+      },
+      {
+        "text": "Pietro Marcello · 122 min\n\nPróxima función\n2026-11-08 · 17:0",
+        "href": "/peliculas/865"
+      },
+      {
+        "text": "Travis Knight · 132 min\n\nPróxima función\n2026-11-08 · 19:15\n",
+        "href": "/peliculas/823"
+      },
+      {
+        "text": "Enyedi Ildikó · 147 min\n\nPróxima función\n2026-11-08 · 19:30\n",
+        "href": "/peliculas/866"
+      },
+      {
+        "text": "Christopher Menaul · 120 min\n\nPróxima función\n2026-11-09 · 1",
+        "href": "/peliculas/785"
+      },
+      {
+        "text": "Michelangelo Antonioni y Mauro Bolognini y Franco Indovina ·",
+        "href": "/peliculas/824"
+      },
+      {
+        "text": "Martin McDonagh · 118 min\n\nPróxima función\n2026-11-09 · 16:3",
+        "href": "/peliculas/856"
+      },
+      {
+        "text": "Curry Barker · 108 min\n\nPróxima función\n2026-11-09 · 17:10\nC",
+        "href": "/peliculas/24"
+      },
+      {
+        "text": "Cristóbal Valenzuela · 84 min\n\nPróxima función\n2026-11-09 · ",
+        "href": "/peliculas/805"
+      },
+      {
+        "text": "Stanley Kubrick · 136 min\n\nPróxima función\n2026-11-09 · 19:1",
+        "href": "/peliculas/528"
+      },
+      {
+        "text": "Yuval Abraham y רחל שור · 77 min\n\nPróxima función\n2026-11-09",
+        "href": "/peliculas/783"
+      },
+      {
+        "text": "Jorge Olguín · 152 min\n\nPróxima función\n2026-11-10 · 15:45\nC",
+        "href": "/peliculas/790"
+      },
+      {
+        "text": "Дзига Вертов · 68 min\n\nPróxima función\n2026-11-10 · 16:40\nCi",
+        "href": "/peliculas/825"
+      },
+      {
+        "text": "Juan Pablo Sallato · 81 min\n\nPróxima función\n2026-11-10 · 18",
+        "href": "/peliculas/657"
+      },
+      {
+        "text": "Cons Gallardo Vásquez · 70 min\n\nPróxima función\n2026-11-10 ·",
+        "href": "/peliculas/789"
+      },
+      {
+        "text": "Mike Nichols · 105 min\n\nPróxima función\n2026-11-10 · 19:50\nC",
+        "href": "/peliculas/826"
+      },
+      {
+        "text": "Aaron Sorkin · 113 min\n\nPróxima función\n2026-11-11 · 15:00\nS",
+        "href": "/peliculas/780"
+      },
+      {
+        "text": "Constanza Vásquez Palau y Andrés Morales Zambra · 70 min\n\nPr",
+        "href": "/peliculas/667"
+      },
+      {
+        "text": "Andy Morahan y David Austin · 113 min\n\nPróxima función\n2026-",
+        "href": "/peliculas/814"
+      },
+      {
+        "text": "SALATECA PRESENTA\nLisa Maria | Presentación Primer Disco\nCIN",
+        "href": "/peliculas/731"
+      },
+      {
+        "text": "SALATECA PRESENTA\nCompetencia Nacional De Cortos Emergentes ",
+        "href": "/peliculas/827"
+      },
+      {
+        "text": "Juan Martínez Moreno · 97 min\n\nPróxima función\n2026-11-13 · ",
+        "href": "/peliculas/828"
+      },
+      {
+        "text": "SALATECA PRESENTA\nLo Que En Nosotros Calla | Funciones Espec",
+        "href": "/peliculas/830"
+      },
+      {
+        "text": "SALATECA PRESENTA\nNo Money No Honey | Competencia Nacional |",
+        "href": "/peliculas/833"
+      },
+      {
+        "text": "Joe Johnston · 100 min\n\nPróxima función\n2026-11-14 · 18:00\nF",
+        "href": "/peliculas/834"
+      },
+      {
+        "text": "SALATECA PRESENTA\nFoco Federico Luis | Fidocs 30\nCINE INDEPE",
+        "href": "/peliculas/835"
+      },
+      {
+        "text": "SALATECA PRESENTA\nThe Kartli Kingdom | Competencia Internaci",
+        "href": "/peliculas/836"
+      },
+      {
+        "text": "Sophy Romvari · 91 min\n\nPróxima función\n2026-11-14 · 21:00\nF",
+        "href": "/peliculas/821"
+      },
+      {
+        "text": "contacto@salateca.cl",
+        "href": "mailto:contacto@salateca.cl"
+      },
+      {
+        "text": "TMDB",
+        "href": "https://www.themoviedb.org"
+      }
+    ]
+  },
+  "movil": {
+    "url": "https://salateca.rpayweb.cl/cartelera",
+    "title": "Salateca de cine",
+    "inputs": [
+      {
+        "type": "search",
+        "placeholder": "Ej. cine chileno",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-search\" placeholder=\"Ej. cine chileno\" type=\"search\" value=\"\">"
+      },
+      {
+        "type": "date",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-date\" min=\"2026-11-08\" type=\"date\" value=\"\">"
+      },
+      {
+        "type": "time",
+        "placeholder": "",
+        "name": "",
+        "aria": null,
+        "outer": "<input id=\"catalog-time\" type=\"time\" value=\"\">"
+      }
+    ],
+    "selects": [
+      {
+        "outer": "<select id=\"catalog-venue\"><option value=\"\">Todas las salas</option><option value=\"auditorio-de-maipu-alberto-llona-1899\">Auditorio de Maipú Alberto Llona 1899</option><option value=\"auditorio-municipal-de-maipu\">Auditorio Municipal de Maipú</option><option value=\"campus-el-claustro-u-mayor\">Campus El Claustro, U. Mayor</option><option value=\"campus-el-claustro-universidad-mayor\">Campus El Claustro, Universidad Mayor</option><option value=\"casa-d"
+      },
+      {
+        "outer": "<select id=\"catalog-genre\"><option value=\"\">Todos los géneros</option><option value=\"accion\">Acción</option><option value=\"animacion\">Animación</option><option value=\"aventura\">Aventura</option><option value=\"belica\">Bélica</option><option value=\"ciencia-ficcion\">Ciencia ficción</option><option value=\"comedia\">Comedia</option><option value=\"crimen\">Crimen</option><option value=\"documental\">Documental</option><option value=\"drama\">Drama</option><o"
+      },
+      {
+        "outer": "<select id=\"catalog-sort\"><option value=\"upcoming\">Próximas funciones</option><option value=\"featured\">Destacadas</option><option value=\"alphabetical-asc\">Alfabético A–Z</option><option value=\"alphabetical-desc\">Alfabético Z–A</option></select>"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "☰\nAbrir menú",
+        "outer": "<button class=\"menu-button\" type=\"button\"><span aria-hidden=\"true\">☰</span><span class=\"sr-only\">Abrir menú</span></button>"
+      },
+      {
+        "text": "Salateca\nde cine",
+        "outer": "<button class=\"brand-button\" type=\"button\"><span class=\"brand-name\">Salateca</span><span class=\"brand-subtitle\">de cine</span></button>"
+      },
+      {
+        "text": "VER CARTELERA",
+        "outer": "<button class=\"catalog-shortcut\" type=\"button\">Ver cartelera</button>"
+      },
+      {
+        "text": "",
+        "outer": "<button class=\"menu-close\" type=\"button\" aria-label=\"Cerrar menú\">×</button>"
+      },
+      {
+        "text": "",
+        "outer": "<button class=\"\" type=\"button\"><span aria-hidden=\"true\">⌂</span>Inicio</button>"
+      },
+      {
+        "text": "",
+        "outer": "<button class=\"is-current\" type=\"button\"><span aria-hidden=\"true\">▤</span>Cartelera</button>"
+      },
+      {
+        "text": "",
+        "outer": "<button class=\"\" type=\"button\"><span aria-hidden=\"true\">✦</span>Posts</button>"
+      },
+      {
+        "text": "›",
+        "outer": "<button class=\"side-rail-toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Expandir barra lateral\" title=\"Expandir barra lateral\"><span aria-hidden=\"true\">›</span></button>"
+      },
+      {
+        "text": "⌂Inicio",
+        "outer": "<button class=\"side-rail-item \" type=\"button\" aria-label=\"Inicio\" title=\"Inicio\"><span class=\"side-rail-icon\" aria-hidden=\"true\">⌂</span><span class=\"side-rail-label\" aria-hidden=\"true\">Inicio</span></button>"
+      },
+      {
+        "text": "▤Cartelera",
+        "outer": "<button class=\"side-rail-item is-current\" type=\"button\" aria-label=\"Cartelera\" title=\"Cartelera\"><span class=\"side-rail-icon\" aria-hidden=\"true\">▤</span><span class=\"side-rail-label\" aria-hidden=\"true\">Cartelera</span></button>"
+      },
+      {
+        "text": "✦Posts",
+        "outer": "<button class=\"side-rail-item \" type=\"button\" aria-label=\"Posts\" title=\"Posts\"><span class=\"side-rail-icon\" aria-hidden=\"true\">✦</span><span class=\"side-rail-label\" aria-hidden=\"true\">Posts</span></button>"
+      },
+      {
+        "text": "FILTROS",
+        "outer": "<button type=\"button\" class=\"filter-toggle\" aria-controls=\"catalog-filters\" aria-expanded=\"false\" aria-label=\"Mostrar filtros\"><span>Filtros</span></button>"
+      },
+      {
+        "text": "Limpiar filtros",
+        "outer": "<button type=\"button\" class=\"clear-button\">Limpiar filtros</button>"
+      },
+      {
+        "text": "← Anterior",
+        "outer": "<button type=\"button\" class=\"pagination-direction is-previous\" disabled=\"\">← Anterior</button>"
+      },
+      {
+        "text": "1",
+        "outer": "<button type=\"button\" class=\"pagination-page is-current\" aria-label=\"Página 1, actual\" aria-current=\"page\">1</button>"
+      },
+      {
+        "text": "2",
+        "outer": "<button type=\"button\" class=\"pagination-page\" aria-label=\"Ir a la página 2\">2</button>"
+      },
+      {
+        "text": "Siguiente →",
+        "outer": "<button type=\"button\" class=\"pagination-direction is-next\">Siguiente →</button>"
+      },
+      {
+        "text": "Alto contraste",
+        "outer": "<button type=\"button\" aria-pressed=\"false\">Alto contraste</button>"
+      },
+      {
+        "text": "A−",
+        "outer": "<button type=\"button\" aria-label=\"Reducir tamaño del texto\">A−</button>"
+      },
+      {
+        "text": "A",
+        "outer": "<button type=\"button\" aria-label=\"Restablecer tamaño del texto\">A</button>"
+      },
+      {
+        "text": "A+",
+        "outer": "<button type=\"button\" aria-label=\"Aumentar tamaño del texto\">A+</button>"
+      }
+    ],
+    "links": [
+      {
+        "text": "Saltar al contenido",
+        "href": "#main-content"
+      },
+      {
+        "text": "",
+        "href": "#contacto"
+      },
+      {
+        "text": "◆Destacados",
+        "href": "#destacados"
+      },
+      {
+        "text": "✉Contacto",
+        "href": "#contacto"
+      },
+      {
+        "text": "Henry Selick · 101 min\n\nPróxima función\n2026-11-08 · 15:00\nC",
+        "href": "/peliculas/822"
+      },
+      {
+        "text": "Guillermo Quintero · 97 min\n\nPróxima función\n2026-11-08 · 15",
+        "href": "/peliculas/864"
+      },
+      {
+        "text": "Martin McDonagh · 118 min\n\nPróxima función\n2026-11-08 · 17:0",
+        "href": "/peliculas/809"
+      },
+      {
+        "text": "Pietro Marcello · 122 min\n\nPróxima función\n2026-11-08 · 17:0",
+        "href": "/peliculas/865"
+      },
+      {
+        "text": "Travis Knight · 132 min\n\nPróxima función\n2026-11-08 · 19:15\n",
+        "href": "/peliculas/823"
+      },
+      {
+        "text": "Enyedi Ildikó · 147 min\n\nPróxima función\n2026-11-08 · 19:30\n",
+        "href": "/peliculas/866"
+      },
+      {
+        "text": "Christopher Menaul · 120 min\n\nPróxima función\n2026-11-09 · 1",
+        "href": "/peliculas/785"
+      },
+      {
+        "text": "Michelangelo Antonioni y Mauro Bolognini y Franco Indovina ·",
+        "href": "/peliculas/824"
+      },
+      {
+        "text": "Martin McDonagh · 118 min\n\nPróxima función\n2026-11-09 · 16:3",
+        "href": "/peliculas/856"
+      },
+      {
+        "text": "Curry Barker · 108 min\n\nPróxima función\n2026-11-09 · 17:10\nC",
+        "href": "/peliculas/24"
+      },
+      {
+        "text": "Cristóbal Valenzuela · 84 min\n\nPróxima función\n2026-11-09 · ",
+        "href": "/peliculas/805"
+      },
+      {
+        "text": "Stanley Kubrick · 136 min\n\nPróxima función\n2026-11-09 · 19:1",
+        "href": "/peliculas/528"
+      },
+      {
+        "text": "Yuval Abraham y רחל שור · 77 min\n\nPróxima función\n2026-11-09",
+        "href": "/peliculas/783"
+      },
+      {
+        "text": "Jorge Olguín · 152 min\n\nPróxima función\n2026-11-10 · 15:45\nC",
+        "href": "/peliculas/790"
+      },
+      {
+        "text": "Дзига Вертов · 68 min\n\nPróxima función\n2026-11-10 · 16:40\nCi",
+        "href": "/peliculas/825"
+      },
+      {
+        "text": "Juan Pablo Sallato · 81 min\n\nPróxima función\n2026-11-10 · 18",
+        "href": "/peliculas/657"
+      },
+      {
+        "text": "Cons Gallardo Vásquez · 70 min\n\nPróxima función\n2026-11-10 ·",
+        "href": "/peliculas/789"
+      },
+      {
+        "text": "Mike Nichols · 105 min\n\nPróxima función\n2026-11-10 · 19:50\nC",
+        "href": "/peliculas/826"
+      },
+      {
+        "text": "Aaron Sorkin · 113 min\n\nPróxima función\n2026-11-11 · 15:00\nS",
+        "href": "/peliculas/780"
+      },
+      {
+        "text": "Constanza Vásquez Palau y Andrés Morales Zambra · 70 min\n\nPr",
+        "href": "/peliculas/667"
+      },
+      {
+        "text": "Andy Morahan y David Austin · 113 min\n\nPróxima función\n2026-",
+        "href": "/peliculas/814"
+      },
+      {
+        "text": "SALATECA PRESENTA\nLisa Maria | Presentación Primer Disco\nCIN",
+        "href": "/peliculas/731"
+      },
+      {
+        "text": "SALATECA PRESENTA\nCompetencia Nacional De Cortos Emergentes ",
+        "href": "/peliculas/827"
+      },
+      {
+        "text": "Juan Martínez Moreno · 97 min\n\nPróxima función\n2026-11-13 · ",
+        "href": "/peliculas/828"
+      },
+      {
+        "text": "SALATECA PRESENTA\nLo Que En Nosotros Calla | Funciones Espec",
+        "href": "/peliculas/830"
+      },
+      {
+        "text": "SALATECA PRESENTA\nNo Money No Honey | Competencia Nacional |",
+        "href": "/peliculas/833"
+      },
+      {
+        "text": "Joe Johnston · 100 min\n\nPróxima función\n2026-11-14 · 18:00\nF",
+        "href": "/peliculas/834"
+      },
+      {
+        "text": "SALATECA PRESENTA\nFoco Federico Luis | Fidocs 30\nCINE INDEPE",
+        "href": "/peliculas/835"
+      },
+      {
+        "text": "SALATECA PRESENTA\nThe Kartli Kingdom | Competencia Internaci",
+        "href": "/peliculas/836"
+      },
+      {
+        "text": "Sophy Romvari · 91 min\n\nPróxima función\n2026-11-14 · 21:00\nF",
+        "href": "/peliculas/821"
+      },
+      {
+        "text": "contacto@salateca.cl",
+        "href": "mailto:contacto@salateca.cl"
+      },
+      {
+        "text": "TMDB",
+        "href": "https://www.themoviedb.org"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "url": "https://salateca.rpayweb.cl/",
+  "texto_busqueda": "Vida",
+  "timeout_ms": 12000,
+  "timeout_interaccion_ms": 3500,
+  "pausa_escenario_ms": 3000,
+  "pausa_iteracion_ms": 8000,
+  "selectores": {
+    "tarjetas": [".catalog-page .movie-card"],
+    "resultados": [".catalog-page .results-bar"],
+    "busqueda": ["#catalog-search"],
+    "filtros": ["#catalog-venue", "#catalog-genre"],
+    "detalle": [".catalog-page a.movie-card[href^='/peliculas/']"],
+    "detalle_contenido": [".movie-detail"]
+  }
+}

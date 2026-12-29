@@ -1,0 +1,51 @@
+﻿escenario,dispositivo,iteracion,estado,duracion_ms,limite_ms,cumple,detalle
+Carga de cartelera,escritorio,1,OK,527.09,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,escritorio,1,OK,58.2,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,escritorio,1,OK,74.05,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,escritorio,1,OK,123.68,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,escritorio,1,OK,134.34,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,escritorio,2,OK,546.28,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,escritorio,2,OK,148.55,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,escritorio,2,OK,68.38,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,escritorio,2,OK,110.25,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,escritorio,2,OK,127.09,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,escritorio,3,OK,1414.71,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,escritorio,3,OK,73.97,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,escritorio,3,OK,74.76,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,escritorio,3,OK,116.71,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,escritorio,3,OK,221.04,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,escritorio,4,OK,391.79,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,escritorio,4,OK,54.7,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,escritorio,4,OK,60.68,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,escritorio,4,OK,106.61,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,escritorio,4,OK,200.76,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,escritorio,5,OK,1385.15,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,escritorio,5,OK,75.73,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,escritorio,5,OK,70.57,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,escritorio,5,OK,113.05,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,escritorio,5,OK,122.15,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,movil,1,OK,1336.88,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,movil,1,OK,56.03,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,movil,1,OK,64.62,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,movil,1,OK,116.31,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,movil,1,OK,134.11,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,movil,2,OK,418.72,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,movil,2,OK,52.79,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,movil,2,ERROR,,2000,NO_EVALUADO,"Timeout 12000ms exceeded while waiting for event ""response"""
+Filtros combinados,movil,2,OK,82.81,2000,SI,"Selector: HTTP 200; consulta={'sala': 'duoc-uc-sede-san-bernardo-san-bernardo'}; 1 tarjetas verificadas; HTTP 200; consulta={'sala': 'duoc-uc-sede-san-bernardo-san-bernardo', 'genero': 'comedia'}; 1 tarjetas verificadas"
+Detalle de pelicula,movil,2,OK,168.09,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,movil,3,OK,457.77,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,movil,3,OK,49.41,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,movil,3,OK,64.41,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,movil,3,OK,102.93,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,movil,3,OK,130.91,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,movil,4,OK,1395.25,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,movil,4,OK,51.46,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,movil,4,OK,64.67,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,movil,4,OK,101.17,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,movil,4,OK,135.29,,NO_EVALUADO,Selector: a[href^='/peliculas/']
+Carga de cartelera,movil,5,OK,443.48,3000,SI,Tarjetas visibles con: button.catalog-shortcut -> .catalog-page .movie-card
+Busqueda,movil,5,OK,50.83,2000,SI,Selector: HTTP 200; consulta={'buscar': 'Vida'}; 1 tarjetas verificadas
+Filtro individual,movil,5,OK,61.36,2000,SI,Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas
+Filtros combinados,movil,5,OK,105.09,2000,SI,"Selector: HTTP 200; consulta={'sala': 'cine-arte-normandie'}; 11 tarjetas verificadas; HTTP 200; consulta={'sala': 'cine-arte-normandie', 'genero': 'animacion'}; 2 tarjetas verificadas"
+Detalle de pelicula,movil,5,OK,152.92,,NO_EVALUADO,Selector: a[href^='/peliculas/']
