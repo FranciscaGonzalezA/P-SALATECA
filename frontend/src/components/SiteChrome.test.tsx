@@ -13,7 +13,7 @@ describe('SiteChrome', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
-    const navigation = screen.getByRole('navigation', { name: 'Navegación principal' });
+    const navigation = screen.getByRole('navigation', { name: 'Menú móvil' });
     expect(navigation).toHaveAttribute('aria-hidden', 'false');
 
     await userEvent.click(within(navigation).getByRole('button', { name: 'Cartelera' }));
@@ -60,7 +60,7 @@ describe('SiteChrome', () => {
     expect(localStorage.getItem('salateca-font-scale')).toBe('0');
   });
 
-  it('conecta accesos de cabecera, barra lateral y fondo del menú', async () => {
+  it('conecta accesos de cabecera, barra horizontal y fondo del menú', async () => {
     const onNavigate = vi.fn();
     render(
       <SiteChrome currentRoute="catalog" onNavigate={onNavigate}>
@@ -71,7 +71,7 @@ describe('SiteChrome', () => {
     await userEvent.click(screen.getByRole('button', { name: /Salateca.*de cine/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Ver cartelera' }));
 
-    const shortcuts = screen.getByRole('complementary', { name: 'Accesos rápidos' });
+    const shortcuts = screen.getByRole('navigation', { name: 'Navegación principal' });
     await userEvent.click(within(shortcuts).getByRole('button', { name: 'Inicio' }));
     expect(onNavigate.mock.calls.map(([route]) => route)).toEqual(['home', 'catalog', 'home']);
 
@@ -84,27 +84,18 @@ describe('SiteChrome', () => {
     expect(navigation).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('expande la barra lateral para mostrar etiquetas y conserva los tooltips al contraerla', async () => {
+  it('muestra la ruta activa y los enlaces en la barra horizontal', () => {
     render(
       <SiteChrome currentRoute="home" onNavigate={() => undefined}>
         Contenido
       </SiteChrome>,
     );
 
-    const shortcuts = screen.getByRole('complementary', { name: 'Accesos rápidos' });
-    const homeShortcut = within(shortcuts).getByRole('button', { name: 'Inicio' });
-    const expand = within(shortcuts).getByRole('button', { name: 'Expandir barra lateral' });
-
-    expect(homeShortcut).toHaveAttribute('title', 'Inicio');
-    expect(expand).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(expand);
-
-    expect(shortcuts).toHaveClass('is-expanded');
-    expect(homeShortcut).not.toHaveAttribute('title');
-    expect(within(shortcuts).getByText('Inicio')).toBeVisible();
-    expect(
-      within(shortcuts).getByRole('button', { name: 'Contraer barra lateral' }),
-    ).toHaveAttribute('aria-expanded', 'true');
+    const nav = within(screen.getByRole('navigation', { name: 'Navegación principal' }));
+    expect(nav.getByRole('button', { name: 'Inicio' })).toHaveAttribute('aria-current', 'page');
+    expect(nav.getByRole('button', { name: 'Posts' })).not.toHaveAttribute('aria-current');
+    expect(nav.getByRole('link', { name: 'Destacados' })).toHaveAttribute('href', '/#destacados');
+    expect(nav.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto');
+    expect(nav.queryByRole('button', { name: 'Administración' })).not.toBeInTheDocument();
   });
 });

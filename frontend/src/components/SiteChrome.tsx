@@ -27,7 +27,6 @@ export function SiteChrome({
   isAdmin = false,
 }: SiteChromeProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [railExpanded, setRailExpanded] = useState(false);
   const [highContrast, setHighContrast] = useState(
     () => localStorage.getItem('salateca-contrast') === 'high',
   );
@@ -52,7 +51,7 @@ export function SiteChrome({
     : navigationItems;
 
   return (
-    <div className={`site-shell ${railExpanded ? 'is-rail-expanded' : ''}`}>
+    <div className="site-shell">
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
@@ -66,6 +65,20 @@ export function SiteChrome({
           <span className="brand-name">Salateca</span>
           <span className="brand-subtitle">de cine</span>
         </button>
+        <nav className="top-nav" aria-label="Navegación principal">
+          {visibleNavigationItems.map((item) => (
+            <button
+              key={item.route}
+              type="button"
+              aria-current={currentRoute === item.route ? 'page' : undefined}
+              onClick={() => navigate(item.route)}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a href="/#destacados">Destacados</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
         <button className="catalog-shortcut" type="button" onClick={() => navigate('catalog')}>
           Ver cartelera
         </button>
@@ -73,7 +86,7 @@ export function SiteChrome({
 
       <nav
         className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
-        aria-label="Navegación principal"
+        aria-label="Menú móvil"
         aria-hidden={!menuOpen}
       >
         <button
@@ -96,6 +109,10 @@ export function SiteChrome({
             {item.label}
           </button>
         ))}
+        <a href="/#destacados" onClick={() => setMenuOpen(false)}>
+          <span aria-hidden="true">◆</span>
+          Destacados
+        </a>
         <a href="#contacto" onClick={() => setMenuOpen(false)}>
           <span aria-hidden="true">✉</span>
           Contacto
@@ -109,65 +126,6 @@ export function SiteChrome({
           onClick={() => setMenuOpen(false)}
         />
       )}
-
-      <aside
-        className={`side-rail ${railExpanded ? 'is-expanded' : ''}`}
-        aria-label="Accesos rápidos"
-      >
-        <button
-          className="side-rail-toggle"
-          type="button"
-          aria-expanded={railExpanded}
-          aria-label={railExpanded ? 'Contraer barra lateral' : 'Expandir barra lateral'}
-          title={railExpanded ? 'Contraer barra lateral' : 'Expandir barra lateral'}
-          onClick={() => setRailExpanded((current) => !current)}
-        >
-          <span aria-hidden="true">›</span>
-        </button>
-        {visibleNavigationItems.map((item) => (
-          <button
-            className={`side-rail-item ${currentRoute === item.route ? 'is-current' : ''}`}
-            type="button"
-            onClick={() => navigate(item.route)}
-            aria-label={item.label}
-            title={railExpanded ? undefined : item.label}
-            key={item.route}
-          >
-            <span className="side-rail-icon" aria-hidden="true">
-              {item.symbol}
-            </span>
-            <span className="side-rail-label" aria-hidden={!railExpanded}>
-              {item.label}
-            </span>
-          </button>
-        ))}
-        <a
-          className="side-rail-item"
-          href="#destacados"
-          aria-label="Destacados"
-          title={railExpanded ? undefined : 'Destacados'}
-        >
-          <span className="side-rail-icon" aria-hidden="true">
-            ◆
-          </span>
-          <span className="side-rail-label" aria-hidden={!railExpanded}>
-            Destacados
-          </span>
-        </a>
-        <a
-          className="side-rail-item"
-          href="#contacto"
-          aria-label="Contacto"
-          title={railExpanded ? undefined : 'Contacto'}
-        >
-          <span className="side-rail-icon" aria-hidden="true">
-            ✉
-          </span>
-          <span className="side-rail-label" aria-hidden={!railExpanded}>
-            Contacto
-          </span>
-        </a>
-      </aside>
 
       <main id="main-content">{children}</main>
 
