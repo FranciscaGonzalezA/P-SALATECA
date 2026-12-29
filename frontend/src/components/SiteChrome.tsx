@@ -62,8 +62,7 @@ export function SiteChrome({
           <span className="sr-only">Abrir menú</span>
         </button>
         <button className="brand-button" type="button" onClick={() => navigate('home')}>
-          <span className="brand-name">Salateca</span>
-          <span className="brand-subtitle">de cine</span>
+          <span className="salateca-logo" role="img" aria-label="Salateca de cine" />
         </button>
         <nav className="top-nav" aria-label="Navegación principal">
           {visibleNavigationItems.map((item) => (

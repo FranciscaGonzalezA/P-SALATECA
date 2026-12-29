@@ -23,8 +23,7 @@ export function HomeView({
         <div className="hero-copy">
           <p className="eyebrow">Pensar el cine como una geografía</p>
           <h1>
-            Salateca
-            <span>de cine</span>
+            <span className="salateca-logo" role="img" aria-label="Salateca de cine" />
           </h1>
           <p>Reúne artículos y la cartelera semanal de salas independientes en un solo lugar.</p>
           <button type="button" className="primary-button" onClick={onCatalog}>
