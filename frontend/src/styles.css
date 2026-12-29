@@ -210,15 +210,23 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem clamp(0.55rem, 1vw, 1rem);
+  padding: calc(0.7rem + 1px) clamp(0.55rem, 1vw, 1rem) calc(0.7rem - 1px);
   color: inherit;
   border: 1px solid transparent;
   border-bottom: 0;
   border-radius: 0.5rem 0.5rem 0 0;
   background: transparent;
-  font: 700 0.875rem/1.25 'Courier New', monospace;
+  font: 700 1.0625rem/1.25 'Courier New', monospace;
   text-decoration: none;
   cursor: pointer;
+}
+
+@media (min-width: 821px) and (max-width: 1024px) {
+  .top-nav button,
+  .top-nav a {
+    padding-inline: 0.4rem;
+    font-size: 1rem;
+  }
 }
 
 .top-nav :hover {
@@ -229,6 +237,11 @@ img {
   color: var(--ink);
   border-color: var(--paper);
   background: var(--paper);
+}
+
+/* Mantiene el punto centrado al compensar la altura visual de Courier New. */
+.top-nav [aria-current='page']::before {
+  transform: translateY(-1px);
 }
 
 .top-nav [aria-current='page']::before,
